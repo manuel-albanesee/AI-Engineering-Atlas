@@ -17,9 +17,15 @@ Per pubblicarlo: Settings → Pages → Build and deployment → Deploy from a b
 - Jake Van Clief / RinDig
 - Kem_Glitch / Glitch Cat Club
 - ChiefGyk3D
+- Lauren Tan / SpaceXSI / pstack
+- DEF CON / AI Village: AI security, red teaming autorizzato, threat modeling e difese.
 - AI Engineer: talk pertinenti a context, knowledge, memory, skills, harness, routing, evals e governance.
 
 I riferimenti di base sono una bibliografia stabile, non ulteriori soggetti del monitoraggio. Aggiornamento settimanale previsto tramite agente ChatGPT. Le risorse non riconfermate sono esplicitamente marcate; un link verificato non implica validazione scientifica. Nessuna affiliazione con gli autori, nessuna riproduzione di contenuti riservati.
+
+## Selezioni del curatore
+
+Il talk [Why Agentic Systems Need Ontologies](https://www.youtube.com/watch?v=Sir59K8ZDPU) è una risorsa prioritaria. Conservare il flag `featured` e i link alternativi `videoUrl`. I video personali con metadati mancanti devono essere riconfermati senza inventare titoli, autori o descrizioni. Il monitoraggio settimanale include le nuove fonti sopra elencate, non notizie AI generiche.
 
 ## Manutenzione
 
