@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selezione personale di risorse AI Engineering per la produzione industriale e lo sviluppo software, curata da Manuel Albanese.">
+<title>AI Engineering Atlas — Manuel Albanese</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1519;--panel:#172226;--line:#35454b;--text:#e9ede6;--muted:#a9b8b8;--accent:#c6e4a0;--warm:#ebbf8f;--shadow:0 12px 35px #0002}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:hover{color:var(--warm)}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}*:focus-visible{outline:2px solid var(--warm)}.wrap{width:min(1200px,92%);margin:auto}.mono,.eyebrow,.tag,.stat small,nav{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.73rem;color:var(--accent)}header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}.brand{font-weight:750;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}nav{display:flex;gap:18px;font-size:.76rem;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted)}.hero{padding:80px 0 42px;display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:center}.hero h1{font-size:clamp(3rem,7.5vw,6.6rem);line-height:.96;letter-spacing:-.075em;margin:20px 0 24px;font-weight:780}.hero h1 span{display:block;color:var(--accent)}.hero p{max-width:760px;color:var(--muted);font-size:1.12rem}.hero strong{color:var(--text)}.cta{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;margin:12px 9px 0 0}.primary{color:#102018;background:var(--accent);border-color:var(--accent);font-weight:700}.primary:hover{color:#102018;background:var(--warm)}.map{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px;box-shadow:var(--shadow)}.map svg{width:100%;height:auto}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}.stat{background:var(--panel);padding:20px}.stat b{display:block;font-size:clamp(1.3rem,3vw,2.1rem);letter-spacing:-.04em}.stat small{color:var(--muted);font-size:.72rem}section{padding:54px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.15;margin:10px 0 12px}h3{margin:5px 0 8px;line-height:1.3}.intro{color:var(--muted);max-width:850px;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}.card p{color:var(--muted);font-size:.92rem;margin:10px 0}.card a{overflow-wrap:anywhere}.creator{border-top:3px solid var(--accent)}.creator:nth-child(2){border-top-color:var(--warm)}.creator:nth-child(3){border-top-color:#91b9d1}.controls{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin:22px 0 12px}.controls label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}input,select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px}button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);cursor:pointer;padding:9px 14px}button:hover{border-color:var(--accent)}.results{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;color:var(--muted);font-size:.9rem}.resource{display:flex;flex-direction:column;gap:7px}.resource h3{font-size:1.05rem}.resource h3 a{color:var(--text);text-decoration:none}.resource h3 a:hover{color:var(--accent);text-decoration:underline}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{border:1px solid var(--line);border-radius:4px;padding:3px 7px;font-size:.68rem;color:var(--muted)}.tag.type{color:var(--accent)}.meta{margin-top:auto;color:var(--muted);font-size:.75rem}.status{color:var(--warm)}.source-link{margin-top:5px;font-size:.85rem}.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:roadmap}.step{position:relative;padding-left:64px;counter-increment:roadmap}.step:before{content:counter(roadmap,decimal-leading-zero);position:absolute;left:20px;top:23px;font:1rem ui-monospace,monospace;color:var(--accent)}.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.glossary div{padding:16px;border:1px solid var(--line);border-radius:9px}.glossary dt{font-weight:700;color:var(--accent)}.glossary dd{margin:4px 0;color:var(--muted)}footer{padding:34px 0;color:var(--muted);font-size:.85rem}.skip{position:absolute;left:8px;top:-100px;background:var(--accent);color:#132019;padding:8px;z-index:10}.skip:focus{top:8px}.history{padding-left:20px}.empty{grid-column:1/-1;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:10px}.note{border-left:3px solid var(--warm);padding:12px 18px;background:var(--panel);color:var(--muted)}@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px;gap:24px}.map{max-width:540px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}@media(max-width:540px){nav{gap:12px}.grid,.path,.glossary{grid-template-columns:1fr}.hero{padding-top:35px}.map{padding:15px}.stat{padding:14px}.controls{grid-template-columns:1fr}.nav{padding:10px 0}section{padding:38px 0}html{scroll-padding-top:115px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header,.controls,.results button,.map,.cta{display:none}body{background:white;color:black}.grid{grid-template-columns:1fr}.card{background:white;color:black;break-inside:avoid}.card p,.meta,.intro,.hero p{color:#444}.resource h3 a,a{color:black}.hero{padding:10px 0}}
+</style></head>
+<body><a class="skip" href="#main">Salta al contenuto</a>
+<header><div class="wrap nav"><a class="brand mono" href="#top"><span>◈</span> AI / ATLAS</a><nav aria-label="Navigazione principale"><a href="#fonti">Fonti</a><a href="#catalogo">Catalogo</a><a href="#percorso">Percorso</a><a href="#glossario">Glossario</a><a href="#aggiornamenti">Aggiornamenti</a></nav></div></header>
+<main id="main" class="wrap">
+<div class="hero" id="top"><div><div class="eyebrow">Una selezione personale · Manuel Albanese</div><h1>AI Engineering <span>Atlas.</span></h1><p><strong>Exploring AI beyond the prototype.</strong></p><p>Una selezione personale e in continua evoluzione di risorse, ricercatori, progetti e metodologie che incontro durante il mio percorso di esplorazione dell'intelligenza artificiale applicata alla produzione industriale e allo sviluppo software serio.</p><p>Non un'enciclopedia dell'AI, ma una mappa ragionata di ciò che sto studiando: sistemi agentici, gestione della conoscenza, affidabilità, sicurezza e sostenibilità operativa.</p><a class="cta primary" href="#catalogo">Esplora il catalogo</a><a class="cta" href="https://github.com/manuel-albanesee/AI-Engineering-Atlas">Repository GitHub ↗</a></div>
+<div class="map"><div class="eyebrow">01 / Mappa concettuale</div><svg viewBox="0 0 360 270" role="img" aria-labelledby="maptitle mapdesc"><title id="maptitle">Mappa delle discipline AI Engineering</title><desc id="mapdesc">Context, knowledge, harness ed evaluation engineering convergono nei sistemi AI in produzione.</desc><g fill="none" stroke="#718989" stroke-width="1.4"><path d="M92 60 L180 136 268 60 M92 210 L180 136 268 210 M92 60 L92 210 M268 60 L268 210" stroke-dasharray="4 5"/></g><g stroke="#c6e4a0" fill="#172226"><rect x="12" y="35" width="160" height="48" rx="8"/><rect x="188" y="35" width="160" height="48" rx="8"/><rect x="12" y="186" width="160" height="48" rx="8"/><rect x="188" y="186" width="160" height="48" rx="8"/><circle cx="180" cy="135" r="44" fill="#c6e4a0"/></g><g font-family="monospace" font-size="12" text-anchor="middle" fill="#e9ede6"><text x="92" y="64">CONTEXT</text><text x="268" y="64">KNOWLEDGE</text><text x="92" y="215">HARNESS</text><text x="268" y="215">EVALUATION</text><text x="180" y="133" fill="#132019" font-weight="bold">PRODUCTION</text><text x="180" y="148" fill="#132019">AI</text></g></svg><p class="intro" style="margin:0;font-size:.85rem">Dalla conoscenza al controllo dell'esecuzione, dalla ricerca alla verifica.</p></div></div>
+<div class="stats" aria-label="Statistiche catalogo"><div class="stat"><b id="total">—</b><small>RISORSE</small></div><div class="stat"><b>03</b><small>CREATOR SEGUITI</small></div><div class="stat"><b id="topics">—</b><small>DISCIPLINE</small></div><div class="stat"><b id="last" style="font-size:1.15rem">—</b><small>ULTIMO AGGIORNAMENTO</small></div></div>
+<section id="fonti"><div class="eyebrow">02 / Le fonti seguite</div><h2>Tre prospettive, un obiettivo.</h2><p class="intro">Autori indipendenti e un catalogo di conferenze. Una selezione personale, senza affiliazioni o pretese di esaustività.</p><div class="grid">
+<article class="card creator"><div class="eyebrow">01 · Context engineering</div><h3>Jake Van Clief</h3><p>ICM, filesystem come struttura del contesto, skill e memoria efficiente.</p><button type="button" data-source="Jake Van Clief">Esplora risorse</button></article>
+<article class="card creator"><div class="eyebrow">02 · Knowledge engineering</div><h3>Kem_Glitch</h3><p>Glitch Cat Club, memoria a grafo, routing deterministico e meta-harness.</p><button type="button" data-source="Kem_Glitch">Esplora risorse</button></article>
+<article class="card creator"><div class="eyebrow">03 · Harness engineering</div><h3>ChiefGyk3D</h3><p>Osservabilità, orchestrazione multi-provider, sicurezza e infrastrutture locali.</p><button type="button" data-source="ChiefGyk3D">Esplora risorse</button></article>
+<article class="card"><div class="eyebrow">04 · Conferenze</div><h3>AI Engineer</h3><p>Talk su ontologie, agent memory, context, skill, evals e sistemi in produzione.</p><button type="button" data-source="AI Engineer">Esplora i talk</button></article>
+<article class="card"><div class="eyebrow">05 · Riferimenti stabili</div><h3>Fondamenti</h3><p>Documentazione e ricerca di base. Non inclusi nel monitoraggio settimanale.</p><button type="button" data-source="Fondamenti">Esplora riferimenti</button></article>
+</div></section>
+<section id="catalogo"><div class="eyebrow">03 / Knowledge library</div><h2>Catalogo delle risorse</h2><p class="intro">Cerca per titolo, descrizione o autore. Filtra per fonte, argomento e formato. I titoli originali restano in inglese.</p><div class="controls"><div><label for="query">Cerca</label><input id="query" type="search" placeholder="Es. GraphRAG, skill, routing…"></div><div><label for="source">Fonte</label><select id="source"><option value="">Tutte</option></select></div><div><label for="topic">Argomento</label><select id="topic"><option value="">Tutti</option></select></div><div><label for="type">Formato</label><select id="type"><option value="">Tutti</option></select></div></div><div class="results"><span id="count" role="status" aria-live="polite"></span><button type="button" id="reset">Azzera filtri</button></div><p class="note">Nota editoriale: le risorse iniziali provengono dalla raccolta di studio. “Da riconfermare” segnala link o contenuti non verificati nuovamente in questa edizione. Un collegamento aperto non implica validazione delle affermazioni scientifiche.</p><div id="cards" class="grid"></div><noscript><p>Attiva JavaScript per consultare i filtri. Il catalogo è disponibile anche nel sorgente HTML del repository.</p></noscript></section>
+<section id="percorso"><div class="eyebrow">04 / Learning path</div><h2>Da sviluppatore ad AI Engineer</h2><p class="intro">Una roadmap concettuale per orientarsi. Non un corso obbligatorio: ogni livello prepara al successivo.</p><div class="path">
+<article class="card step"><h3>Fondamenti LLM</h3><p>Token, embeddings, finestra di contesto, inferenza. Distinguere il modello dall'applicazione.</p></article>
+<article class="card step"><h3>Agent engineering</h3><p>Tool calling, MCP, skill, agenti e subagent. Quando usare workflow deterministici.</p></article>
+<article class="card step"><h3>Context engineering</h3><p>Retrieval, ranking, progressive disclosure, compaction e riduzione del rumore.</p></article>
+<article class="card step"><h3>Knowledge engineering</h3><p>Ontologie, knowledge graph, RAG, memoria persistente e provenance.</p></article>
+<article class="card step"><h3>Harness engineering</h3><p>Routing, orchestrazione, policy, hook, sicurezza e telemetria.</p></article>
+<article class="card step"><h3>Evaluation engineering</h3><p>Precision, recall, metriche di costo e latenza, benchmark ripetibili e regression test.</p></article>
+<article class="card step"><h3>Self-improving systems</h3><p>Apprendimento dalle sessioni con validazione, rollback e revisione umana.</p></article>
+<article class="card step"><h3>Produzione industriale</h3><p>Requisiti misurabili, integrazione con sistemi esistenti, audit, accessi minimi, osservabilità e responsabilità operativa.</p></article></div></section>
+<section id="glossario"><div class="eyebrow">05 / Vocabolario</div><h2>Concetti essenziali</h2><dl class="glossary">
+<div><dt>LLM</dt><dd>Modello linguistico addestrato a predire token, utilizzabile come componente di un sistema.</dd></div><div><dt>Context engineering</dt><dd>Progettazione delle informazioni accessibili al modello al momento dell'esecuzione.</dd></div><div><dt>RAG</dt><dd>Recupero di informazioni esterne per fornire evidenze rilevanti al modello.</dd></div><div><dt>Knowledge graph</dt><dd>Rappresentazione di entità e relazioni esplicite, interrogabile per percorsi e collegamenti.</dd></div><div><dt>Ontologia</dt><dd>Modello formale di concetti, relazioni e vincoli di un dominio.</dd></div><div><dt>Skill</dt><dd>Unità riutilizzabile di istruzioni, procedure e riferimenti operativi.</dd></div><div><dt>Harness</dt><dd>Strato di esecuzione che gestisce strumenti, contesto, policy, stato e verifiche attorno al modello.</dd></div><div><dt>MCP</dt><dd>Protocollo per collegare applicazioni AI a strumenti e fonti di contesto.</dd></div><div><dt>Routing</dt><dd>Selezione di modello, agente, strumento o istruzioni in base alla richiesta e ai vincoli.</dd></div><div><dt>Guardrail</dt><dd>Controllo che limita comportamenti indesiderati; non è garanzia assoluta di sicurezza.</dd></div><div><dt>Telemetry</dt><dd>Raccolta di metriche, log e tracce per comprendere e governare il sistema.</dd></div><div><dt>Evals</dt><dd>Test sistematici di qualità, affidabilità, sicurezza e regressioni.</dd></div><div><dt>Recall / Precision</dt><dd>Quota di elementi rilevanti recuperati / quota di elementi recuperati effettivamente rilevanti.</dd></div><div><dt>Distillazione</dt><dd>Qui: estrazione di conoscenza operativa sintetica da istruzioni o fonti, distinta dalla distillazione dei pesi di un modello.</dd></div></dl></section>
+<section id="aggiornamenti"><div class="eyebrow">06 / Living atlas</div><h2>Aggiornamenti e metodo</h2><p class="intro">Il monitoraggio settimanale è limitato a Jake Van Clief, Kem_Glitch, ChiefGyk3D e ai talk pertinenti di AI Engineer. I fondamenti restano una bibliografia di riferimento.</p><p class="note">Le evidenze vengono distinte per natura: preprint, codice/documentazione, esperimenti indipendenti e divulgazione. I benchmark pubblicati dagli autori non vengono presentati come risultati universali. Nessun contenuto privato o a pagamento viene copiato.</p><h3>Storico editoriale</h3><ol class="history" id="history"></ol><p><a href="https://github.com/manuel-albanesee/AI-Engineering-Atlas/commits/main/">Consulta lo storico dei commit ↗</a></p></section>
+</main><footer><div class="wrap">AI Engineering Atlas · Curated by <a href="https://github.com/manuel-albanesee">Manuel Albanese</a> · Selezione personale indipendente. I diritti dei materiali appartengono ai rispettivi autori.</div></footer>
+<script id="atlas-data" type="application/json">
+{
+  "updated": "2026-12-02",
+  "resources": [
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "GitHub · RinDig",
+      "url": "https://github.com/RinDig",
+      "topic": "Context",
+      "description": "Progetti e codice sorgente.",
+      "added": "2026-12-02",
+      "verification": "Pagina aperta il 2026-12-02",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "YouTube",
+      "url": "https://www.youtube.com/@JEVanClief",
+      "topic": "Context",
+      "description": "Video e workflow agentici.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jake-van-clief",
+      "topic": "Context",
+      "description": "Aggiornamenti professionali.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "Clief Notes · Skool",
+      "url": "https://www.skool.com/cliefnotes",
+      "topic": "Context",
+      "description": "Community e formazione; accesso eventualmente riservato.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "Substack",
+      "url": "https://jakevanclief.substack.com/",
+      "topic": "Context",
+      "description": "Archivio di articoli.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "Eduba",
+      "url": "https://eduba.io/",
+      "topic": "Produzione",
+      "description": "Consulenza e applicazioni AI.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Repository",
+      "title": "Interpretable Context Methodology",
+      "url": "https://github.com/RinDig/Interpretable-Context-Methodology",
+      "topic": "Context",
+      "description": "Struttura gerarchica del filesystem e disclosure progressiva.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Repository",
+      "title": "ICM Architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "topic": "Skill",
+      "description": "Progettazione di workspace e organizzazione del contesto.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Repository",
+      "title": "Cost of Remembering",
+      "url": "https://github.com/RinDig/cost-of-remembering",
+      "topic": "Memoria",
+      "description": "Harness, dati e sorgenti del paper sul confronto fra filesystem memory e long context.",
+      "added": "2026-12-02",
+      "verification": "Pagina aperta il 2026-12-02",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Repository",
+      "title": "Content Agent Routing Promptbase",
+      "url": "https://github.com/RinDig/Content-Agent-Routing-Promptbase",
+      "topic": "Routing",
+      "description": "Pipeline e routing delle istruzioni.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Repository",
+      "title": "AuditEngine",
+      "url": "https://github.com/RinDig/AuditEngine",
+      "topic": "Evals",
+      "description": "Valutazioni comportamentali dei modelli.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Paper",
+      "title": "Interpretable Context Methodology",
+      "url": "https://arxiv.org/abs/2603.16021",
+      "topic": "Context",
+      "description": "Preprint: folder structure as agentic architecture. Non equivale a validazione peer-reviewed.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Preprint"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Video",
+      "title": "Stop Building AI Agents. Use This Folder System Instead",
+      "url": "https://www.youtube.com/watch?v=MkN-ss2Nl10",
+      "topic": "Context",
+      "description": "Organizzazione del contesto tramite filesystem.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Video",
+      "title": "ICM Explained in Five Minutes",
+      "url": "https://www.youtube.com/watch?v=dZ8P7zevuGw",
+      "topic": "Context",
+      "description": "Introduzione sintetica alla metodologia.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Video",
+      "title": "Systems Thinking for People Who Build With AI",
+      "url": "https://www.youtube.com/watch?v=NWyTsKTKka8",
+      "topic": "Produzione",
+      "description": "Pensiero sistemico applicato all'AI.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Video",
+      "title": "How I'd Learn AI From Zero in 2026",
+      "url": "https://www.youtube.com/watch?v=6AzLk2-kWyY",
+      "topic": "Skill",
+      "description": "Percorso introduttivo.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Jake Van Clief",
+      "type": "Profili",
+      "title": "Clief Notes Classroom",
+      "url": "https://www.skool.com/cliefnotes/classroom",
+      "topic": "Skill",
+      "description": "Catalogo didattico, accesso eventualmente riservato.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "Instagram · kem_glitch",
+      "url": "https://www.instagram.com/kem_glitch/",
+      "topic": "Context",
+      "description": "Contenuti su agenti e contesto.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "Glitch Cat Club",
+      "url": "https://glitchcatclub.com/",
+      "topic": "Harness",
+      "description": "Metodologia e strumenti del gruppo.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "Glitch Cat Club · GitHub",
+      "url": "https://github.com/Glitch-Cat-Club",
+      "topic": "Harness",
+      "description": "Organizzazione e repository.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "Glitch Cat Club · YouTube",
+      "url": "https://www.youtube.com/@glitchcatclub",
+      "topic": "Harness",
+      "description": "Video, live e formazione.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "Glitch Cat Club · Skool",
+      "url": "https://www.skool.com/glitchcatclub/about",
+      "topic": "Harness",
+      "description": "Community, con eventuali contenuti a pagamento.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Profili",
+      "title": "LinkedIn · Glitch Cat Club",
+      "url": "https://www.linkedin.com/company/glitchcatclub",
+      "topic": "Produzione",
+      "description": "Aggiornamenti del gruppo.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Repository",
+      "title": "Graph Memory Starter",
+      "url": "https://github.com/Glitch-Cat-Club/graph-memory-starter",
+      "topic": "Grafi",
+      "description": "Memoria agentica, SQLite, grafo e retrieval.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Repository",
+      "title": "Prompt Router Starter",
+      "url": "https://github.com/Glitch-Cat-Club/prompt-router-starter",
+      "topic": "Routing",
+      "description": "Hook e routing deterministico dei prompt.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Repository",
+      "title": "Glitch Skills",
+      "url": "https://github.com/Glitch-Cat-Club/glitch-skills",
+      "topic": "Skill",
+      "description": "Skill riutilizzabili e conoscenza operativa.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Repository",
+      "title": "Chief of Staff Crew",
+      "url": "https://github.com/Glitch-Cat-Club/chief-of-staff-crew",
+      "topic": "Harness",
+      "description": "Coordinamento degli agenti.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Repository",
+      "title": "TrendingAI",
+      "url": "https://github.com/Glitch-Cat-Club/TrendingAI",
+      "topic": "Produzione",
+      "description": "Pipeline di ricerca e intelligence.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Video",
+      "title": "How a Knowledge Graph Made Haiku as Accurate as Fable 5",
+      "url": "https://www.youtube.com/watch?v=svvlT-nX6N8",
+      "topic": "Grafi",
+      "description": "Esperimento circoscritto sul retrieval multi-hop; non prova equivalenza generale tra modelli.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Video",
+      "title": "Adversarial AI Coding",
+      "url": "https://www.youtube.com/watch?v=e2nc5wvSG4s",
+      "topic": "Evals",
+      "description": "Revisione indipendente e verifica del codice.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Video",
+      "title": "To Graph, or NOT to Graph",
+      "url": "https://www.youtube.com/@glitchcatclub/search?query=To%20Graph",
+      "topic": "Grafi",
+      "description": "Ricerca nel canale sui trade-off dei knowledge graph.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Video",
+      "title": "Did AI really read it? Or did it lie?",
+      "url": "https://www.youtube.com/@glitchcatclub/search?query=Did%20AI%20really%20read%20it",
+      "topic": "Evals",
+      "description": "Ricerca nel canale sulla verifica dell'acquisizione delle informazioni.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "Kem_Glitch",
+      "type": "Video",
+      "title": "Developing with AI",
+      "url": "https://www.youtube.com/watch?v=gJP8zrZUSGU",
+      "topic": "Produzione",
+      "description": "Sviluppo con agenti AI.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "Instagram · chiefgyk3d",
+      "url": "https://www.instagram.com/chiefgyk3d/",
+      "topic": "Sicurezza",
+      "description": "Contenuti su cybersecurity e AI.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "GitHub",
+      "url": "https://github.com/ChiefGyk3D",
+      "topic": "Harness",
+      "description": "Repository di automazione e sicurezza.",
+      "added": "2026-12-02",
+      "verification": "Pagina aperta il 2026-12-02",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "Sito ufficiale",
+      "url": "https://chiefgyk3d.com/",
+      "topic": "Produzione",
+      "description": "Progetti e approfondimenti.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "Technical Journal",
+      "url": "https://chiefgyk3d.com/journal/",
+      "topic": "Produzione",
+      "description": "Diario tecnico e misurazioni.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "YouTube",
+      "url": "https://www.youtube.com/@ChiefGyk3D",
+      "topic": "Harness",
+      "description": "Tutorial e live coding.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Profili",
+      "title": "Directory social",
+      "url": "https://links.chiefgyk3d.com/socials",
+      "topic": "Produzione",
+      "description": "Altri profili e community.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "Department of Internal Arguments (DIA)",
+      "url": "https://github.com/ChiefGyk3D/department-of-internal-arguments",
+      "topic": "Skill",
+      "description": "Separazione fra ruoli agentici e conoscenza specialistica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "Scrum Around and Find Out (SAFO)",
+      "url": "https://github.com/ChiefGyk3D/scrum-around-and-find-out",
+      "topic": "Routing",
+      "description": "Routing e governance multi-provider.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "FAFO",
+      "url": "https://github.com/ChiefGyk3D/FAFO",
+      "topic": "Telemetria",
+      "description": "Osservabilità delle attività e delle risorse.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "Strategic Herding of IT Tasks",
+      "url": "https://github.com/ChiefGyk3D/Strategic-Herding-of-IT-Tasks",
+      "topic": "Harness",
+      "description": "Harness indipendente dal provider.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "Fit, Measure, Leak",
+      "url": "https://github.com/ChiefGyk3D/fml-local-models",
+      "topic": "Evals",
+      "description": "Benchmark per LLM locali.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "FrankenLLM",
+      "url": "https://github.com/ChiefGyk3D/FrankenLLM",
+      "topic": "Produzione",
+      "description": "Inferenza locale.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "git-your-ship-together",
+      "url": "https://github.com/ChiefGyk3D/git-your-ship-together",
+      "topic": "Sicurezza",
+      "description": "Pipeline CI/CD riutilizzabili.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Repository",
+      "title": "Clouds Against Humanity",
+      "url": "https://github.com/ChiefGyk3D/Clouds-Against-Humanity",
+      "topic": "Sicurezza",
+      "description": "Laboratorio cloud security.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Codice/documentazione"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Articolo",
+      "title": "The Missing Top of the Prompt",
+      "url": "https://chiefgyk3d.com/journal/what-i-measured-before-i-cut-the-prompt/",
+      "topic": "Context",
+      "description": "Misurazioni di token e utilizzo delle skill; esperimento indipendente.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Articolo",
+      "title": "Running a Fleet of AI Agents",
+      "url": "https://chiefgyk3d.com/journal/running-a-fleet-of-ai-agents/",
+      "topic": "Harness",
+      "description": "Orchestrazione, guardrail e verifica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Articolo",
+      "title": "Shipping Reach Around While Moving Machines",
+      "url": "https://chiefgyk3d.com/journal/shipping-reach-around-while-moving-machines/",
+      "topic": "Evals",
+      "description": "Parallelizzazione e verifica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Articolo",
+      "title": "A Threat Model for a Static Site",
+      "url": "https://chiefgyk3d.com/journal/a-threat-model-for-a-static-site/",
+      "topic": "Sicurezza",
+      "description": "Threat modeling e CI.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "ChiefGyk3D",
+      "type": "Articolo",
+      "title": "DIA · Evals and Measurements",
+      "url": "https://github.com/ChiefGyk3D/department-of-internal-arguments/blob/main/docs/evals-and-measurements.md",
+      "topic": "Evals",
+      "description": "Misurazioni e limiti sperimentali.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Why Agentic Systems Need Ontologies",
+      "url": "https://ai.engineer/talks/Sir59K8ZDPU-ontologies-for-agentic-systems#2-build-a-domain-model-that-can-evolve",
+      "topic": "Grafi",
+      "description": "Ontologie evolutive e modelli di dominio; punto di partenza della selezione.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Why Your Agent’s Brain Needs a Playbook",
+      "url": "https://ai.engineer/talks/CbiR9xS2skQ-why-your-agents-brain-needs-playbook-practical",
+      "topic": "Grafi",
+      "description": "Ontologie e retrieval governato dalla semantica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Context Engineering: Connecting the Dots with Graphs",
+      "url": "https://ai.engineer/talks/LLuKshphGOE-context-engineering-connecting-dots-graphs",
+      "topic": "Grafi",
+      "description": "Relazioni e memoria agentica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Thinner Agents on a Smarter Substrate",
+      "url": "https://ai.engineer/talks/VGN22pPpb-8-thinner-agents-on-smarter-substrate-ontology-based",
+      "topic": "Grafi",
+      "description": "Semantic layer e dati aziendali.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Connecting the Dots with Context Graphs",
+      "url": "https://ai.engineer/talks/eW_vxrjvERk-connecting-dots-context-graphs",
+      "topic": "Grafi",
+      "description": "Context graph e memoria delle decisioni.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Context Graphs for Explainable, Decision-Aware AI Agents",
+      "url": "https://ai.engineer/talks/abvQEhvRI_c-context-graphs-explainable-decision-aware-ai",
+      "topic": "Sicurezza",
+      "description": "Tracciabilità delle decisioni.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Agentic Search for Context Engineering",
+      "url": "https://ai.engineer/talks/ynJyIKwjonM-agentic-search-context-engineering",
+      "topic": "Routing",
+      "description": "Ricerca e selezione del contesto.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Memory Harnesses for Long-Running Research Agents",
+      "url": "https://ai.engineer/talks/R3-anFK1YM8-memory-harnesses-long-running-research-agents",
+      "topic": "Memoria",
+      "description": "Memoria e valutazione del retrieval.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Total Recall: Agent Memory and Harness Engineering",
+      "url": "https://ai.engineer/talks/xs-ob87TTzg-total-recall-agent-memory-harness-engineering",
+      "topic": "Memoria",
+      "description": "Organizzazione e persistenza delle memorie.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Context Engineering in 2026: Compaction, Memory & Cost",
+      "url": "https://ai.engineer/talks/WP3hjUXd918-context-engineering-in-2026-compaction-memory-cost",
+      "topic": "Context",
+      "description": "Compattazione e costi.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "On AI and Knowledge",
+      "url": "https://ai.engineer/talks/RGSFUqzqErE-on-ai-knowledge",
+      "topic": "Skill",
+      "description": "Conoscenza operativa e riuso.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Build Your First Demand-Driven Context Base",
+      "url": "https://ai.engineer/talks/_QAVExf_1uw-build-your-first-demand-driven-context-base",
+      "topic": "Context",
+      "description": "Knowledge base incrementale.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Harness Engineering",
+      "url": "https://ai.engineer/talks/am_oeAoUhew-harness-engineering",
+      "topic": "Harness",
+      "description": "Feedback, guardrail e controllo del ciclo di sviluppo.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Skills are new features: Building Skill-Centric Harness",
+      "url": "https://www.ai.engineer/talks/7jjudsEhBtM-skills-are-new-features-building-skill-centric",
+      "topic": "Skill",
+      "description": "Discovery, routing e governance delle skill.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Don't Ship Skills Without Evals",
+      "url": "https://www.ai.engineer/talks/0vphxNt4wyk-dont-ship-skills-without-evals",
+      "topic": "Evals",
+      "description": "Benchmark e regression test.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Agents Building Agents",
+      "url": "https://www.ai.engineer/talks/aHhB3sjGjkI-agents-building-agents",
+      "topic": "Evals",
+      "description": "Auto-miglioramento controllato.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Skills are the New SDKs",
+      "url": "https://www.ai.engineer/talks/LC3-P7v3yoI-skills-are-new-sdks",
+      "topic": "Skill",
+      "description": "Conoscenza operativa modulare.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Talk",
+      "title": "Designing Agents – The Floor Is the Frontier",
+      "url": "https://ai.engineer/talks/jHMiYtjoJfA-designing-agents-floor-is-frontier",
+      "topic": "Evals",
+      "description": "Affidabilità e valutazione.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Profili",
+      "title": "Catalogo talk",
+      "url": "https://ai.engineer/talks",
+      "topic": "Produzione",
+      "description": "Catalogo delle conferenze.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Documentazione",
+      "title": "Data API",
+      "url": "https://ai.engineer/data",
+      "topic": "Produzione",
+      "description": "Interfacce di accesso alle risorse del catalogo.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "AI Engineer",
+      "type": "Documentazione",
+      "title": "MCP",
+      "url": "https://ai.engineer/mcp",
+      "topic": "Produzione",
+      "description": "Endpoint da verificare prima dell'integrazione.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/",
+      "topic": "Harness",
+      "description": "Protocollo di interoperabilità con strumenti e risorse.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Articolo",
+      "title": "Building effective agents · Anthropic",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "topic": "Harness",
+      "description": "Pattern di progettazione agentica.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "GraphRAG · Microsoft Research",
+      "url": "https://microsoft.github.io/graphrag/",
+      "topic": "Grafi",
+      "description": "Retrieval e sintesi da grafi.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Articolo",
+      "title": "Dynamic Community Selection",
+      "url": "https://www.microsoft.com/en-us/research/blog/graphrag-improving-global-search-via-dynamic-community-selection/",
+      "topic": "Grafi",
+      "description": "Selezione dinamica delle comunità.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Articolo/esperienza indipendente"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Paper",
+      "title": "From Local to Global",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "topic": "Grafi",
+      "description": "Preprint sul query-focused summarization.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Preprint"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "Stanford · Knowledge Graphs",
+      "url": "https://web.stanford.edu/class/cs520/",
+      "topic": "Grafi",
+      "description": "Fondamenti dei knowledge graph.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "SWE-bench",
+      "url": "https://www.swebench.com/",
+      "topic": "Evals",
+      "description": "Benchmark di software engineering.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/",
+      "topic": "Sicurezza",
+      "description": "Rischi e pratiche di sicurezza.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Documentazione",
+      "title": "DSPy",
+      "url": "https://dspy.ai/",
+      "topic": "Evals",
+      "description": "Ottimizzazione e valutazione di programmi basati su modelli.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Fonte di riferimento"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Video",
+      "title": "Andrej Karpathy · YouTube",
+      "url": "https://www.youtube.com/@AndrejKarpathy",
+      "topic": "Context",
+      "description": "Fondamenti di LLM e deep learning.",
+      "added": "2026-12-02",
+      "verification": "Da riconfermare",
+      "evidence": "Intervento tecnico/divulgativo"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-02",
+      "summary": "Prima edizione: selezione dai materiali raccolti, con stato di verifica esplicito.",
+      "count": 83
+    }
+  ]
+}
+</script>
+<script>
+"use strict";
+const atlas=JSON.parse(document.getElementById("atlas-data").textContent);
+const $=id=>document.getElementById(id);
+const fields=["source","topic","type"];
+const normalize=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+function safeLink(url,label){const a=elem("a",label);try{const u=new URL(url);if(u.protocol==="https:"){a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";}}catch{}return a}
+for(const key of fields){for(const value of [...new Set(atlas.resources.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,"it"))){const option=elem("option",value);option.value=value;$(key).append(option)}}
+$("total").textContent=atlas.resources.length;$("topics").textContent=new Set(atlas.resources.map(r=>r.topic)).size;$("last").textContent=atlas.updated;
+function render(){const q=normalize($("query").value.trim());const terms=q.split(/\s+/).filter(Boolean);const rows=atlas.resources.filter(r=>fields.every(k=>!$(k).value||r[k]===$(k).value)&&terms.every(t=>normalize([r.title,r.description,r.source,r.type,r.topic,r.evidence].join(" ")).includes(t)));$("count").textContent=rows.length+" di "+atlas.resources.length+" risorse";const frag=document.createDocumentFragment();for(const r of rows){const a=elem("article",undefined,"card resource");a.append(elem("div",r.source,"eyebrow"));const h=elem("h3");h.append(safeLink(r.url,r.title));a.append(h);const tags=elem("div",undefined,"tags");tags.append(elem("span",r.type,"tag type"),elem("span",r.topic,"tag"));a.append(tags,elem("p",r.description));const meta=elem("div",undefined,"meta");meta.append(elem("div",r.evidence),elem("div",r.verification,r.verification==="Da riconfermare"?"status":""));a.append(meta);const link=safeLink(r.url,"Apri fonte ↗");link.className="source-link";a.append(link);frag.append(a)}if(!rows.length)frag.append(elem("p","Nessuna risorsa corrispondente. Prova a modificare i filtri.","empty"));$("cards").replaceChildren(frag)}
+$("query").addEventListener("input",render);fields.forEach(k=>$(k).addEventListener("change",render));function clear(){for(const k of fields)$(k).value="";$("query").value=""}
+$("reset").addEventListener("click",()=>{clear();render();$("query").focus()});for(const b of document.querySelectorAll("[data-source]"))b.addEventListener("click",()=>{clear();$("source").value=b.dataset.source;render();location.hash="catalogo";$("query").focus({preventScroll:true})});
+for(const entry of atlas.history){$("history").append(elem("li",entry.date+" — "+entry.summary+(Number.isInteger(entry.count)?" ("+entry.count+" risorse)":"")))}render();
+</script></body></html>
