@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Risorse per fonte nella selezione AI Engineering Atlas.">
+  <title>Risorse per fonte — AI Engineering Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css">
+  <script src="assets/atlas.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand mono" href="./"><span>◈</span> AI / ATLAS</a>
+      <nav aria-label="Navigazione principale">
+        <a href="./#fonti">Fonti</a>
+        <a href="./#in-evidenza">In evidenza</a>
+        <a href="./#catalogo">Catalogo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap source-page">
+    <section aria-labelledby="source-heading">
+      <a href="./#fonti">← Tutte le fonti</a>
+      <h1 id="source-heading">Risorse per fonte</h1>
+      <p id="source-status" role="status"></p>
+      <div id="source-catalog" hidden>
+        <div class="controls">
+          <div>
+            <label for="query">Cerca in questa fonte</label>
+            <input id="query" type="search" placeholder="Titolo, autore o parola chiave">
+          </div>
+          <div>
+            <label for="topic">Argomento</label>
+            <select id="topic"><option value="">Tutti</option></select>
+          </div>
+          <div>
+            <label for="type">Formato</label>
+            <select id="type"><option value="">Tutti</option></select>
+          </div>
+        </div>
+        <div class="results">
+          <span id="count" role="status"></span>
+          <button type="button" id="reset">Azzera filtri</button>
+        </div>
+        <div id="cards" class="grid"></div>
+      </div>
+      <noscript><p>Attiva JavaScript per consultare le risorse oppure torna al <a href="./#catalogo">catalogo completo</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap">AI Engineering Atlas · A cura di Manuel Albanese</footer>
+</body>
+</html>

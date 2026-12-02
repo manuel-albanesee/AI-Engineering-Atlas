@@ -8,9 +8,9 @@ Curato da Manuel Albanese.
 
 ## Consultazione
 
-Il sito statico è contenuto in `index.html`: catalogo ricercabile, filtri per fonte/argomento/formato, percorso di studio, glossario e storico. Nessuna dipendenza o build necessaria.
+La [home dell’Atlas](https://manuel-albanesee.github.io/AI-Engineering-Atlas/) raccoglie il catalogo ricercabile, i filtri per fonte, argomento e formato, il percorso di studio, il glossario e lo storico. Le card della sezione Fonti aprono pagine dedicate, accessibili anche da un link diretto. Home e pagine dedicate leggono lo stesso catalogo.
 
-Per pubblicarlo: Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save. Indirizzo previsto: https://manuel-albanesee.github.io/AI-Engineering-Atlas/ (dopo l'attivazione).
+GitHub Pages pubblica dalla radice di `main`. Per un’anteprima locale, esegui `python -m http.server` dalla radice del repository e apri `http://localhost:8000/`.
 
 ## Perimetro editoriale
 
@@ -25,7 +25,7 @@ I riferimenti di base sono una bibliografia stabile, non ulteriori soggetti del 
 
 ## Selezioni del curatore
 
-Il talk [Why Agentic Systems Need Ontologies](https://www.youtube.com/watch?v=Sir59K8ZDPU) è una risorsa prioritaria. Conservare il flag `featured` e i link alternativi `videoUrl`. I video personali con metadati mancanti devono essere riconfermati senza inventare titoli, autori o descrizioni. Il monitoraggio settimanale include le nuove fonti sopra elencate, non notizie AI generiche.
+Il talk [Why Agentic Systems Need Ontologies](https://www.youtube.com/watch?v=Sir59K8ZDPU) è una risorsa prioritaria. Conservare il flag `featured`, i link alternativi `videoUrl` e il flag `curated` per le risorse della selezione personale. Le risorse selezionate possono apparire anche nella pagina della fonte che le ha pubblicate. Verificare i metadati dei nuovi video sulle fonti originali. Il monitoraggio settimanale segue le fonti sopra elencate.
 
 ## Manutenzione
 
