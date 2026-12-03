@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confronta BM25 e ricerca agentica sulle stesse query e misura quali evidenze sopravvivono al budget di contesto.">
+  <title>Come miglioro il retrieval di un agente? — AI Engineering Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand mono" href="./"><span>◈</span> AI / ATLAS</a>
+      <nav aria-label="Navigazione principale">
+        <a href="./#fonti">Fonti</a>
+        <a href="./#catalogo">Catalogo</a>
+        <a href="./#percorso">Percorso</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap reading-page">
+    <section aria-labelledby="reading-heading">
+      <a href="./#percorsi-pratici">← Tutti i percorsi pratici</a>
+      <h1 id="reading-heading">Come miglioro il retrieval di un agente?</h1>
+      <p class="intro">Costruisci un riferimento con BM25, confrontalo con una ricerca agentica e misura quante evidenze utili arrivano fino al contesto finale.</p>
+      <h2>Risorse in ordine</h2>
+      <ol class="reading-steps">
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=bm25-agentic-search">The unreasonable effectiveness of BM25 for agentic search — Jo Kristian Bergum, Hornet.dev</a></h3>
+          <p>Individua casi in cui i termini esatti aiutano, come codici di errore o nomi di funzioni. Usa BM25 da solo come riferimento e aggiungi anche query con sinonimi o parafrasi.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=agentic-search">Agentic Search for Context Engineering</a></h3>
+          <p>Scegli una modifica da isolare, per esempio una riformulazione della query. Registra le query prodotte dall’agente prima di confrontarne i risultati con il riferimento.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=memory-harnesses">Memory Harnesses for Long-Running Research Agents</a></h3>
+          <p>Distingui i documenti trovati da quelli ancora presenti dopo la selezione del contesto o dopo più passaggi di ricerca. Decidi quale identificativo registrare per seguire ogni documento tra le fasi.</p>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Prova pratica</h2>
+      <p>Usa un corpus fisso e prepara almeno 12 query con almeno un documento pertinente annotato per ciascuna. Esegui BM25 e la variante agentica sulle stesse query, con la stessa segmentazione, k = 5 e lo stesso budget di contesto finale. Per ogni query registra gli identificativi nei primi cinque risultati e quelli effettivamente inviati al modello. Calcola il recall@5 come pertinenti nei primi cinque diviso pertinenti annotati. Segna quali risorse pertinenti presenti nei primi cinque vengono espulse per rispettare il budget.</p>
+      <h3>Criterio di riuscita</h3>
+      <p>Adotta la variante se aumenta il recall@5 medio, riduce o mantiene la quota di risorse pertinenti espulse e migliora anche il recall del contesto finale. Se i risultati divergono, conserva il riferimento e annota per quali tipi di query si verifica lo scambio.</p>
+    </section>
+  </main>
+  <footer class="wrap">AI Engineering Atlas · A cura di Manuel Albanese</footer>
+</body>
+</html>

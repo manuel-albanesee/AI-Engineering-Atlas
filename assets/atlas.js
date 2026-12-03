@@ -27,10 +27,39 @@ function sourceLink(url, label, className) {
   }
 }
 
-function resourceCard(resource) {
+function internalLink(href, label, className) {
+  const link = element("a", label, className);
+  link.href = href;
+  return link;
+}
+
+const resourceHref = id => "risorsa.html?risorsa=" + encodeURIComponent(id);
+
+function relatedResources(resource, resourcesById, headingLevel) {
+  const related = (resource.related ?? []).flatMap(({ id, reason }) => {
+    const target = resourcesById.get(id);
+    if (!target) return [];
+    const item = element("li");
+    item.append(internalLink(resourceHref(id), target.title), element("p", reason));
+    return [item];
+  });
+  if (!related.length) return null;
+
+  const block = element("div", undefined, "related-resources");
+  const list = element("ul");
+  list.append(...related);
+  block.append(element(headingLevel, "Risorse collegate"), list);
+  return block;
+}
+
+function resourceCard(resource, resourcesById, detail = false) {
   const card = element("article", undefined, "card resource");
-  const heading = element("h3");
-  heading.append(sourceLink(resource.url, resource.title));
+  card.append(element("div", resource.source, "eyebrow"));
+  if (!detail) {
+    const heading = element("h3");
+    heading.append(resource.id ? internalLink(resourceHref(resource.id), resource.title) : sourceLink(resource.url, resource.title));
+    card.append(heading);
+  }
   const tags = element("div", undefined, "tags");
   tags.append(element("span", resource.type, "tag type"), element("span", resource.topic, "tag"));
   const meta = element("div", undefined, "meta");
@@ -40,17 +69,22 @@ function resourceCard(resource) {
     element("div", resource.verification, resource.verification === "Da riconfermare" ? "status" : ""),
   );
   card.append(
-    element("div", resource.source, "eyebrow"),
-    heading, tags, element("p", resource.description), meta,
+    tags, element("p", resource.description), meta,
     sourceLink(resource.url, "Apri fonte ↗", "source-link"),
   );
   if (resource.videoUrl && resource.videoUrl !== resource.url) {
     card.append(sourceLink(resource.videoUrl, "Guarda su YouTube ↗", "source-link"));
   }
+  const related = relatedResources(resource, resourcesById, detail ? "h2" : "h4");
+  if (related) card.append(related);
   return card;
 }
 
-function setupCatalog(resources) {
+function indexResources(resources) {
+  return new Map(resources.filter(resource => resource.id).map(resource => [resource.id, resource]));
+}
+
+function setupCatalog(resources, resourcesById) {
   const fields = ["source", "topic", "type"].filter(key => get(key));
   const query = get("query");
   const rows = resources.map(resource => ({
@@ -79,7 +113,7 @@ function setupCatalog(resources) {
     );
     get("count").textContent = matches.length + " di " + resources.length + " risorse";
     const content = document.createDocumentFragment();
-    for (const { resource } of matches) content.append(resourceCard(resource));
+    for (const { resource } of matches) content.append(resourceCard(resource, resourcesById));
     if (!matches.length) {
       content.append(element("p", "Nessuna risorsa corrispondente. Prova a modificare i filtri.", "empty"));
     }
@@ -108,7 +142,18 @@ function setupHome(atlas) {
     const count = Number.isInteger(entry.count) ? " (" + entry.count + " risorse)" : "";
     get("history").append(element("li", entry.date + " — " + entry.summary + count));
   }
-  setupCatalog(atlas.resources);
+  const resourcesById = indexResources(atlas.resources);
+  const featured = atlas.resources.find(resource => resource.featured);
+  const related = featured && relatedResources(featured, resourcesById, "h3");
+  if (related) get("featured-related").append(related);
+  setupCatalog(atlas.resources, resourcesById);
+}
+
+async function loadAtlas() {
+  const response = await fetch("index.html");
+  if (!response.ok) throw new Error("Catalogo non disponibile");
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  return JSON.parse(page.getElementById("atlas-data").textContent);
 }
 
 async function setupSourcePage() {
@@ -122,10 +167,7 @@ async function setupSourcePage() {
 
   status.textContent = "Caricamento delle risorse…";
   try {
-    const response = await fetch("index.html");
-    if (!response.ok) throw new Error("Catalogo non disponibile");
-    const page = new DOMParser().parseFromString(await response.text(), "text/html");
-    const atlas = JSON.parse(page.getElementById("atlas-data").textContent);
+    const atlas = await loadAtlas();
     const source = atlas.resources.find(resource => sourceSlug(resource.source) === route)?.source;
     if (!source) {
       heading.textContent = "Fonte non trovata";
@@ -135,11 +177,43 @@ async function setupSourcePage() {
 
     heading.textContent = source;
     document.title = source + " — AI Engineering Atlas";
-    setupCatalog(atlas.resources.filter(resource => matchesSource(resource, source)));
+    setupCatalog(atlas.resources.filter(resource => matchesSource(resource, source)), indexResources(atlas.resources));
     status.textContent = "";
     get("source-catalog").hidden = false;
   } catch {
     status.textContent = "Impossibile caricare le risorse. Riprova a ricaricare la pagina.";
+  }
+}
+
+async function setupResourcePage() {
+  const id = new URLSearchParams(location.search).get("risorsa");
+  const heading = get("resource-heading");
+  const status = get("resource-status");
+  if (!id) {
+    status.textContent = "Scegli una scheda dal catalogo o da un percorso pratico.";
+    return;
+  }
+
+  status.textContent = "Caricamento della scheda…";
+  try {
+    const atlas = await loadAtlas();
+    const resourcesById = indexResources(atlas.resources);
+    const resource = resourcesById.get(id);
+    if (!resource) {
+      heading.textContent = "Scheda non trovata";
+      status.textContent = "Torna al catalogo per scegliere una risorsa.";
+      return;
+    }
+
+    heading.textContent = resource.title;
+    document.title = resource.title + " — AI Engineering Atlas";
+    get("resource-detail").append(
+      resourceCard(resource, resourcesById, true),
+      internalLink("fonte.html?fonte=" + sourceSlug(resource.source), "Altre risorse di " + resource.source, "cta"),
+    );
+    status.textContent = "";
+  } catch {
+    status.textContent = "Impossibile caricare la scheda. Riprova a ricaricare la pagina.";
   }
 }
 
@@ -148,4 +222,6 @@ if (homeData) {
   setupHome(JSON.parse(homeData.textContent));
 } else if (get("source-heading")) {
   setupSourcePage();
+} else if (get("resource-heading")) {
+  setupResourcePage();
 }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modella un’azione di dominio e verifica quali condizioni cambiano la decisione.">
+  <title>Quando mi serve un’ontologia? — AI Engineering Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand mono" href="./"><span>◈</span> AI / ATLAS</a>
+      <nav aria-label="Navigazione principale">
+        <a href="./#fonti">Fonti</a>
+        <a href="./#catalogo">Catalogo</a>
+        <a href="./#percorso">Percorso</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap reading-page">
+    <section aria-labelledby="reading-heading">
+      <a href="./#percorsi-pratici">← Tutti i percorsi pratici</a>
+      <h1 id="reading-heading">Quando mi serve un’ontologia?</h1>
+      <p class="intro">Parti da un’azione che un agente può proporre in ambito industriale. Identifica i concetti, le relazioni e le condizioni che il sistema deve conoscere per decidere se l’azione è ammessa.</p>
+      <h2>Risorse in ordine</h2>
+      <ol class="reading-steps">
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=frank-coyle-ontologies">Why Agentic Systems Need Ontologies — Frank Coyle, UC Berkeley</a></h3>
+          <p>Durante il talk, annota un caso in cui i parametri hanno il tipo corretto e l’azione resta inammissibile. Scrivi quale fatto del dominio permette di distinguerla da un’azione valida.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=taxonomy-ontology-knowledge-graphs">Taxonomy vs Ontology vs Knowledge Graphs | Know the differences!</a></h3>
+          <p>Classifica gli stessi concetti in una tassonomia, descrivi le relazioni e i vincoli dell’ontologia, poi immagina quali istanze e legami comparirebbero in un knowledge graph.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=mastering-ontology-development">Mastering Ontology Development: Common Modeling Mistakes &amp; Design Patterns</a></h3>
+          <p>Scegli un errore di modellazione discusso nel video. Applicalo come controllo alla tua bozza e correggi un’ambiguità tra classe, istanza, relazione o vincolo.</p>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Prova pratica</h2>
+      <p>Modella l’assegnazione di un intervento di manutenzione usando tre concetti, Macchina, Intervento e Tecnico. Definisci le relazioni e le condizioni per l’assegnazione. Scrivi sei casi con input ben formati e un esito atteso dichiarato in anticipo. Includi un intervento assegnabile, un tecnico privo della qualifica richiesta e una qualifica sconosciuta. Tratta l’informazione mancante come richiesta di verifica.</p>
+      <h3>Criterio di riuscita</h3>
+      <p>Le regole producono l’esito previsto in tutti e sei i casi. Per ogni blocco o richiesta di verifica sai indicare il fatto mancante o il vincolo che ha determinato la decisione. Confronta gli esiti con quelli ottenuti usando soltanto le categorie per capire se i vincoli formali aggiungono una distinzione operativa.</p>
+    </section>
+  </main>
+  <footer class="wrap">AI Engineering Atlas · A cura di Manuel Albanese</footer>
+</body>
+</html>

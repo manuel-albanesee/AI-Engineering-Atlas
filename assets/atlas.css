@@ -28,12 +28,74 @@
   font-weight: 650;
 }
 
-.source-page h1 {
+.source-page h1,
+.reading-page h1 {
   margin: 20px 0 12px;
   font-size: clamp(2.2rem, 5vw, 4.2rem);
   line-height: 1.05;
   letter-spacing: -.05em;
   overflow-wrap: anywhere;
+}
+
+.practical-paths {
+  margin-bottom: 32px;
+}
+
+.practical-paths .card h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.reading-page {
+  max-width: 860px;
+}
+
+.reading-steps {
+  display: grid;
+  gap: 12px;
+  padding-left: 1.75rem;
+  margin: 0;
+}
+
+.reading-steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.reading-steps li > p:last-child {
+  margin-bottom: 0;
+}
+
+.related-resources {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: .88rem;
+}
+
+.related-resources :is(h2, h3, h4) {
+  margin: 0 0 8px;
+  font-size: .95rem;
+  letter-spacing: normal;
+}
+
+.related-resources ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.related-resources li + li {
+  margin-top: 8px;
+}
+
+.related-resources li p {
+  margin: 3px 0 0;
+  font-size: inherit;
+}
+
+#resource-status:empty {
+  margin: 0;
 }
 
 @media (min-width: 851px) {

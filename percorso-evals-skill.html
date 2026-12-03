@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Esegui gli stessi compiti con e senza una skill e confronta qualità, costo e falsi trigger.">
+  <title>Come verifico che una skill migliori il lavoro? — AI Engineering Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand mono" href="./"><span>◈</span> AI / ATLAS</a>
+      <nav aria-label="Navigazione principale">
+        <a href="./#fonti">Fonti</a>
+        <a href="./#catalogo">Catalogo</a>
+        <a href="./#percorso">Percorso</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap reading-page">
+    <section aria-labelledby="reading-heading">
+      <a href="./#percorsi-pratici">← Tutti i percorsi pratici</a>
+      <h1 id="reading-heading">Come verifico che una skill migliori il lavoro?</h1>
+      <p class="intro">Isola l’effetto di una skill con un confronto controllato. Misura il risultato del compito, il costo e le attivazioni fuori contesto.</p>
+      <h2>Risorse in ordine</h2>
+      <ol class="reading-steps">
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=skill-evals">Don&#x27;t Ship Skills Without Evals</a></h3>
+          <p>Estrai un comportamento atteso e traducilo in una rubrica binaria prima di eseguire i test. Per una skill di revisione, puoi chiedere che la risposta citi il punto del codice e descriva il difetto riproducibile.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=skill-centric-harness">Skills are new features: Building Skill-Centric Harness — Yogendra Miraje, FactSet</a></h3>
+          <p>Individua il punto del flusso in cui la skill viene scoperta e selezionata. Registra quando viene caricata, così puoi distinguere un errore di selezione da un risultato debole dopo l’attivazione.</p>
+        </li>
+        <li class="card">
+          <h3><a href="risorsa.html?risorsa=dia-evals">DIA · Evals and Measurements</a></h3>
+          <p>Usa le misurazioni del progetto DIA come riferimento per esplicitare la configurazione, il limite del campione e il costo. Salva il risultato di ogni esecuzione per rendere il confronto ripetibile.</p>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Prova pratica</h2>
+      <p>Scegli una skill di revisione e prepara 20 casi, di cui 10 che richiedono la skill e 10 simili in cui deve restare inattiva. Esegui tutti i casi con la skill disponibile e con la skill disabilitata. Mantieni fissi modello, input, strumenti e rubrica. Registra per ogni caso l’esito della rubrica, il costo in token o valuta, l’attivazione e gli eventuali falsi trigger sui casi negativi.</p>
+      <h3>Criterio di riuscita</h3>
+      <p>Prima di partire, fissa una soglia. Per esempio, accetta la skill se supera almeno due casi positivi in più rispetto al riferimento, causa al massimo un falso trigger su dieci e aumenta il costo medio complessivo al massimo del 10%. Controlla che il numero di casi negativi superati sia almeno pari a quello del riferimento.</p>
+    </section>
+  </main>
+  <footer class="wrap">AI Engineering Atlas · A cura di Manuel Albanese</footer>
+</body>
+</html>

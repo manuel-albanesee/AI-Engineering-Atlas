@@ -8,7 +8,7 @@ Curato da Manuel Albanese.
 
 ## Consultazione
 
-La [home dell’Atlas](https://manuel-albanesee.github.io/AI-Engineering-Atlas/) raccoglie il catalogo ricercabile, i filtri per fonte, argomento e formato, il percorso di studio, il glossario e lo storico. Le card della sezione Fonti aprono pagine dedicate, accessibili anche da un link diretto. Home e pagine dedicate leggono lo stesso catalogo.
+La [home dell’Atlas](https://manuel-albanesee.github.io/AI-Engineering-Atlas/) raccoglie il catalogo ricercabile, i filtri per fonte, argomento e formato, la roadmap, i percorsi pratici, il glossario e lo storico. Le card della sezione Fonti aprono pagine dedicate. Le schede collegate e i percorsi pratici hanno URL diretti. Le schede mostrano il collegamento al materiale originale e il motivo di ogni rimando editoriale.
 
 GitHub Pages pubblica dalla radice di `main`. Per un’anteprima locale, esegui `python -m http.server` dalla radice del repository e apri `http://localhost:8000/`.
 
@@ -30,3 +30,5 @@ Il talk [Why Agentic Systems Need Ontologies](https://www.youtube.com/watch?v=Si
 ## Manutenzione
 
 Il catalogo JSON è incorporato nel blocco `script#atlas-data` di `index.html`. Aggiornare `resources`, `updated` e `history`, mantenendo URL univoci e struttura esistente. Verificare fonti primarie e date; distinguere preprint, documentazione, esperimenti e divulgazione. Non inventare metriche o risultati. Conservare lo storico e non effettuare commit in assenza di novità rilevanti.
+
+Conservare gli `id` pubblicati perché servono agli URL delle schede e ai link dei percorsi pratici. Ogni voce di `related` rimanda all’`id` di una scheda e contiene il motivo del collegamento in `reason`.
