@@ -150,7 +150,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html");
+  const response = await fetch("index.html?v=percorsi-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
