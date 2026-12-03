@@ -2,9 +2,18 @@
 
 const get = id => document.getElementById(id);
 const normalize = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const sourceSlug = source => normalize(source).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = value => normalize(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const matchesSource = (resource, source) =>
   resource.source === source || (source === "Selezione personale" && resource.curated === true);
+
+const filterKeys = { topic: "argomento", type: "formato", source: "fonte" };
+const filterLabels = { topic: "Argomento", type: "Formato", source: "Fonte" };
+const paths = [
+  { title: "Ontologie", href: "percorso-ontologie.html", ids: ["frank-coyle-ontologies", "taxonomy-ontology-knowledge-graphs", "mastering-ontology-development"] },
+  { title: "Retrieval", href: "percorso-retrieval.html", ids: ["bm25-agentic-search", "agentic-search", "memory-harnesses"] },
+  { title: "Evals delle skill", href: "percorso-evals-skill.html", ids: ["skill-evals", "skill-centric-harness", "dia-evals"] },
+];
+const previews = ["bm25-agentic-search", "mastering-ontology-development", "skill-evals", "graph-memory-starter", "pstack", "dia-evals"];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -13,12 +22,17 @@ function element(tag, text, className) {
   return node;
 }
 
-function sourceLink(url, label, className) {
+function internalLink(href, label, className) {
+  const link = element("a", label, className);
+  link.href = href;
+  return link;
+}
+
+function externalLink(url, label, className) {
   try {
     const target = new URL(url);
     if (target.protocol !== "https:") return element("span", label, className);
-    const link = element("a", label, className);
-    link.href = target.href;
+    const link = internalLink(target.href, label, className);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return link;
@@ -27,65 +41,190 @@ function sourceLink(url, label, className) {
   }
 }
 
-function internalLink(href, label, className) {
-  const link = element("a", label, className);
-  link.href = href;
-  return link;
+function resourceId(resource) {
+  if (resource.id) return resource.id;
+  // Derive an identifier from the catalog's unique original URL, even if a title is edited.
+  let hash = 2166136261;
+  for (const character of resource.url) hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+  return "url-" + (hash >>> 0).toString(36);
 }
 
-const resourceHref = id => "risorsa.html?risorsa=" + encodeURIComponent(id);
+const listAnchor = resource => "scheda-" + resourceId(resource);
+const indexResources = resources => new Map(resources.map(resource => [resourceId(resource), resource]));
 
-function relatedResources(resource, resourcesById, headingLevel) {
-  const related = (resource.related ?? []).flatMap(({ id, reason }) => {
-    const target = resourcesById.get(id);
-    if (!target) return [];
-    const item = element("li");
-    item.append(internalLink(resourceHref(id), target.title), element("p", reason));
-    return [item];
+function resourceHref(resource, fromCatalog = false, video = false) {
+  const params = new URLSearchParams({ risorsa: resourceId(resource) });
+  if (fromCatalog) params.set("da", location.search.slice(1) + "#" + listAnchor(resource));
+  return "risorsa.html?" + params + (video ? "#video" : "");
+}
+
+function youtubeId(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.port || url.username || url.password) return null;
+    const parts = url.pathname.split("/").filter(Boolean);
+    let id;
+    if (url.hostname === "youtu.be" && parts.length === 1) id = parts[0];
+    if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)) {
+      if (url.pathname === "/watch") id = url.searchParams.get("v");
+      if (parts.length === 2 && ["shorts", "live", "embed"].includes(parts[0])) id = parts[1];
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id ?? "") ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function videoId(resource) {
+  return youtubeId(resource.videoEmbed || resource.videoUrl) || youtubeId(resource.url);
+}
+
+function canEmbed(resource) {
+  return resource.videoEmbed !== false && Boolean(videoId(resource));
+}
+
+function videoSection(resource) {
+  const id = videoId(resource);
+  if (!id) return null;
+  const section = element("section", undefined, "video-section");
+  section.id = "video";
+  const watch = externalLink("https://www.youtube.com/watch?v=" + id, "Guarda su YouTube ↗");
+  if (!canEmbed(resource)) {
+    const message = resource.videoEmbed === false
+      ? "Per questo video il player integrato non è disponibile."
+      : "Il video è disponibile sulla piattaforma originale.";
+    section.append(element("p", message), watch);
+    return section;
+  }
+
+  const button = element("button", "Riproduci qui", "primary");
+  button.type = "button";
+  const mount = element("div", undefined, "video-frame");
+  mount.id = "video-player";
+  mount.hidden = true;
+  button.setAttribute("aria-controls", mount.id);
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", () => {
+    const open = mount.hidden;
+    mount.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Chiudi il player" : "Riproduci qui";
+    if (!open) {
+      mount.replaceChildren();
+      return;
+    }
+    const frame = element("iframe");
+    frame.title = "Video YouTube: " + resource.title;
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    mount.append(frame);
+    frame.focus();
   });
-  if (!related.length) return null;
-
-  const block = element("div", undefined, "related-resources");
-  const list = element("ul");
-  list.append(...related);
-  block.append(element(headingLevel, "Risorse collegate"), list);
-  return block;
+  const actions = element("div", undefined, "resource-actions");
+  actions.append(button, watch);
+  section.append(actions, mount);
+  return section;
 }
 
-function resourceCard(resource, resourcesById, detail = false) {
-  const card = element("article", undefined, "card resource");
-  card.append(element("div", resource.source, "eyebrow"));
-  if (!detail) {
-    const heading = element("h3");
-    heading.append(resource.id ? internalLink(resourceHref(resource.id), resource.title) : sourceLink(resource.url, resource.title));
-    card.append(heading);
-  }
+function pathLinks(resource) {
+  const matches = paths.filter(path => path.ids.includes(resource.id));
+  if (!matches.length) return null;
   const tags = element("div", undefined, "tags");
-  tags.append(element("span", resource.type, "tag type"), element("span", resource.topic, "tag"));
-  const meta = element("div", undefined, "meta");
-  if (resource.author) meta.append(element("div", resource.author));
-  meta.append(
-    element("div", resource.evidence),
-    element("div", resource.verification, resource.verification === "Da riconfermare" ? "status" : ""),
-  );
-  card.append(
-    tags, element("p", resource.description), meta,
-    sourceLink(resource.url, "Apri fonte ↗", "source-link"),
-  );
-  if (resource.videoUrl && resource.videoUrl !== resource.url) {
-    card.append(sourceLink(resource.videoUrl, "Guarda su YouTube ↗", "source-link"));
+  for (const path of matches) tags.append(internalLink(path.href, "Percorso · " + path.title, "tag path-tag"));
+  return tags;
+}
+
+function relatedLinks(edges, heading) {
+  if (!edges.length) return null;
+  const list = element("ul");
+  for (const { resource, reason } of edges) {
+    const item = element("li");
+    item.append(internalLink(resourceHref(resource), resource.title), element("p", reason));
+    list.append(item);
   }
-  const related = relatedResources(resource, resourcesById, detail ? "h2" : "h4");
-  if (related) card.append(related);
-  return card;
+  const group = element("div", undefined, "related-group");
+  group.append(element("h3", heading), list);
+  return group;
 }
 
-function indexResources(resources) {
-  return new Map(resources.filter(resource => resource.id).map(resource => [resource.id, resource]));
+function readingLinks(resource, resourcesById, detail = false) {
+  const outgoing = (resource.related ?? []).flatMap(({id, reason}) => {
+    const target = resourcesById.get(id);
+    return target ? [{resource: target, reason}] : [];
+  });
+  const onward = relatedLinks(outgoing, "Prosegui con");
+  if (!detail) {
+    if (onward) onward.className += " related-resources";
+    return onward;
+  }
+  const incoming = [...resourcesById.values()].flatMap(candidate => {
+    const edge = candidate.related?.find(entry => entry.id === resourceId(resource));
+    return edge && !outgoing.some(entry => entry.resource === candidate) ? [{resource: candidate, reason: edge.reason}] : [];
+  });
+  const earlier = relatedLinks(incoming, "Arrivi qui da");
+  if (!onward && !earlier) return null;
+  const section = element("section", undefined, "detail-related");
+  section.append(element("h2", "Direzione di lettura"));
+  if (onward) section.append(onward);
+  if (earlier) section.append(earlier);
+  return section;
 }
 
-function setupCatalog(resources, resourcesById) {
-  const fields = ["source", "topic", "type"].filter(key => get(key));
+function accessNotice(resource) {
+  if (resource.accessNote) return resource.accessNote;
+  if (resource.source !== "Jake Van Clief" && resource.source !== "Kem_Glitch") return "";
+  if (/condizioni di accesso/i.test(resource.description)) return "L’accesso dipende dal corso.";
+  if (/contenuti riservati/i.test(resource.description)) return "Pagina pubblica. I contenuti della community richiedono l’iscrizione.";
+  return "";
+}
+
+function resourceCard(resource, { fromCatalog = false, preview = false, resourcesById } = {}) {
+  const row = element("article", undefined, "card resource resource-row");
+  row.id = listAnchor(resource);
+  row.append(element("div", resource.type + " · " + resource.topic, "eyebrow"));
+  const heading = element(preview ? "h3" : "h2");
+  heading.append(internalLink(resourceHref(resource, fromCatalog), resource.title));
+  const author = [resource.author, resource.source].filter(Boolean).filter((value, i, all) => all.indexOf(value) === i);
+  row.append(heading, element("div", author.join(" · "), "resource-byline"), element("p", resource.description));
+  const notice = accessNotice(resource);
+  if (notice) row.append(element("p", notice, "access-note"));
+  const membership = pathLinks(resource);
+  if (membership) row.append(membership);
+  const actions = element("div", undefined, "resource-actions row-actions");
+  if (canEmbed(resource)) actions.append(internalLink(resourceHref(resource, fromCatalog, true), "Video nella scheda"));
+  actions.append(externalLink(resource.url, "Fonte originale ↗"));
+  row.append(actions);
+  if (resourcesById) {
+    const related = readingLinks(resource, resourcesById);
+    if (related) row.append(related);
+  }
+  return row;
+}
+
+function resourceDetail(resource, resourcesById) {
+  const article = element("article", undefined, "card resource-detail");
+  article.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
+  if (resource.author) article.append(element("p", resource.author, "resource-byline"));
+  article.append(element("p", resource.description));
+  const notice = accessNotice(resource);
+  if (notice) article.append(element("p", notice, "note"));
+  const membership = pathLinks(resource);
+  if (membership) article.append(membership);
+  const evidence = element("dl", undefined, "evidence-list");
+  evidence.append(element("dt", "Tipo di evidenza"), element("dd", resource.evidence),
+    element("dt", "Verifica"), element("dd", resource.verification));
+  article.append(evidence, externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
+  const video = videoSection(resource);
+  if (video) article.append(video);
+  const related = readingLinks(resource, resourcesById, true);
+  if (related) article.append(related);
+  return article;
+}
+
+function setupCatalog(resources, {fullCatalog = false, resourcesById} = {}) {
+  const fields = Object.keys(filterKeys).filter(key => get(key));
   const query = get("query");
   const rows = resources.map(resource => ({
     resource,
@@ -97,8 +236,36 @@ function setupCatalog(resources, resourcesById) {
 
   for (const key of fields) {
     const values = [...new Set(resources.map(resource => resource[key]))];
-    for (const value of values.sort((a, b) => a.localeCompare(b, "it"))) {
-      get(key).add(new Option(value, value));
+    for (const value of values.sort((a, b) => a.localeCompare(b, "it"))) get(key).add(new Option(value, value));
+  }
+
+  function updateUrl() {
+    const params = new URLSearchParams();
+    if (query.value.trim()) params.set("q", query.value.trim());
+    for (const key of fields) {
+      if (get(key).value) params.set(filterKeys[key], get(key).value);
+    }
+    const search = params.toString();
+    history.replaceState(null, "", location.pathname + (search ? "?" + search : ""));
+  }
+
+  function renderChips(filters) {
+    const chips = get("active-filters");
+    if (!chips) return;
+    chips.replaceChildren();
+    const active = query.value.trim() ? [["query", query.value.trim()], ...filters] : filters;
+    for (const [key, value] of active) {
+      if (!value) continue;
+      const label = (filterLabels[key] ?? "Ricerca") + " · " + value;
+      const chip = element("button", label + " ×", "filter-chip");
+      chip.type = "button";
+      chip.setAttribute("aria-label", "Rimuovi " + label);
+      chip.addEventListener("click", () => {
+        get(key).value = "";
+        refresh();
+        query.focus({preventScroll: true});
+      });
+      chips.append(chip);
     }
   }
 
@@ -106,54 +273,117 @@ function setupCatalog(resources, resourcesById) {
     const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
     const filters = fields.map(key => [key, get(key).value]);
     const matches = rows.filter(({ resource, searchText }) =>
-      filters.every(([key, value]) =>
-        !value || (key === "source" ? matchesSource(resource, value) : resource[key] === value),
-      )
+      filters.every(([key, value]) => !value || (key === "source" ? matchesSource(resource, value) : resource[key] === value))
       && terms.every(term => searchText.includes(term)),
     );
     get("count").textContent = matches.length + " di " + resources.length + " risorse";
+    renderChips(filters);
     const content = document.createDocumentFragment();
-    for (const { resource } of matches) content.append(resourceCard(resource, resourcesById));
-    if (!matches.length) {
-      content.append(element("p", "Nessuna risorsa corrispondente. Prova a modificare i filtri.", "empty"));
-    }
+    for (const { resource } of matches) content.append(resourceCard(resource, {fromCatalog: fullCatalog, resourcesById}));
+    if (!matches.length) content.append(element("p", "Nessuna risorsa corrispondente. Prova a modificare la ricerca o i filtri.", "empty"));
     get("cards").replaceChildren(content);
   }
 
-  query.addEventListener("input", render);
-  for (const key of fields) get(key).addEventListener("change", render);
+  function refresh() {
+    if (fullCatalog) updateUrl();
+    render();
+  }
+
+  query.addEventListener("input", refresh);
+  for (const key of fields) get(key).addEventListener("change", refresh);
   get("reset").addEventListener("click", () => {
     for (const key of fields) get(key).value = "";
     query.value = "";
-    render();
+    refresh();
+    const toggle = get("filters-toggle");
+    if (toggle?.getClientRects().length) {
+      get("filters").dataset.open = "false";
+      toggle.setAttribute("aria-expanded", "false");
+    }
     query.focus();
   });
+
+  if (fullCatalog) {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get("q") ?? "";
+    for (const key of fields) get(key).value = params.get(filterKeys[key]) ?? "";
+    get("catalog-search").addEventListener("submit", event => {
+      event.preventDefault();
+      refresh();
+    });
+    get("filters-toggle").addEventListener("click", event => {
+      const panel = get("filters");
+      const open = panel.dataset.open !== "true";
+      panel.dataset.open = String(open);
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+    get("cards").addEventListener("click", event => {
+      const link = event.target.closest("a[href^='risorsa.html']");
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      history.replaceState({atlasScroll: window.scrollY, atlasFocus: link.getAttribute("href")}, "", location.href);
+    });
+  }
   render();
 }
 
-function setupHome(atlas) {
-  get("total").textContent = atlas.resources.length;
-  get("topics").textContent = new Set(
-    atlas.resources.map(resource => resource.topic).filter(topic => topic !== "Da classificare"),
-  ).size;
-  get("last").textContent = atlas.updated;
+function restoreCatalogPosition() {
+  const saved = history.state;
+  const anchor = get(location.hash.slice(1));
+  requestAnimationFrame(() => {
+    if (Number.isFinite(saved?.atlasScroll)) {
+      window.scrollTo({top: saved.atlasScroll, behavior: "instant"});
+      const link = [...get("cards").querySelectorAll("a")].find(candidate => candidate.getAttribute("href") === saved.atlasFocus);
+      link?.focus({preventScroll: true});
+    } else if (anchor) {
+      anchor.scrollIntoView({behavior: "instant"});
+      anchor.querySelector("h2 a")?.focus({preventScroll: true});
+    }
+  });
+}
 
+function setupHome(atlas) {
+  const resourcesById = indexResources(atlas.resources);
+  get("total").textContent = atlas.resources.length;
   for (const entry of atlas.history) {
     const count = Number.isInteger(entry.count) ? " (" + entry.count + " risorse)" : "";
     get("history").append(element("li", entry.date + " — " + entry.summary + count));
   }
-  const resourcesById = indexResources(atlas.resources);
+  for (const id of previews) {
+    const resource = resourcesById.get(id);
+    if (resource) get("previews").append(resourceCard(resource, {preview: true}));
+  }
+  for (const link of get("sources-list").querySelectorAll("[data-source]")) {
+    const source = atlas.resources.find(resource => slug(resource.source) === link.dataset.source)?.source;
+    const count = source ? atlas.resources.filter(resource => matchesSource(resource, source)).length : 0;
+    link.nextElementSibling.textContent = count + " risorse";
+  }
   const featured = atlas.resources.find(resource => resource.featured);
-  const related = featured && relatedResources(featured, resourcesById, "h3");
-  if (related) get("featured-related").append(related);
-  setupCatalog(atlas.resources, resourcesById);
+  if (featured) {
+    const related = readingLinks(featured, resourcesById);
+    if (related) get("featured-related").append(related);
+    const video = videoSection(featured);
+    if (video) get("featured-video").append(video);
+  }
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=percorsi-1");
+  const response = await fetch("index.html?v=catalogo-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
+}
+
+async function setupFullCatalog() {
+  const status = get("catalog-status");
+  try {
+    const atlas = await loadAtlas();
+    setupCatalog(atlas.resources, {fullCatalog: true});
+    status.hidden = true;
+    get("catalog").hidden = false;
+    restoreCatalogPosition();
+  } catch {
+    status.textContent = "Impossibile caricare il catalogo. Riprova a ricaricare la pagina.";
+  }
 }
 
 async function setupSourcePage() {
@@ -164,36 +394,59 @@ async function setupSourcePage() {
     heading.textContent = "Scegli una fonte";
     return;
   }
-
   status.textContent = "Caricamento delle risorse…";
   try {
     const atlas = await loadAtlas();
-    const source = atlas.resources.find(resource => sourceSlug(resource.source) === route)?.source;
+    const source = atlas.resources.find(resource => slug(resource.source) === route)?.source;
     if (!source) {
       heading.textContent = "Fonte non trovata";
       status.textContent = "Scegli una delle fonti elencate nell’Atlas.";
       return;
     }
-
     heading.textContent = source;
     document.title = source + " — AI Engineering Atlas";
-    setupCatalog(atlas.resources.filter(resource => matchesSource(resource, source)), indexResources(atlas.resources));
-    status.textContent = "";
+    setupCatalog(atlas.resources.filter(resource => matchesSource(resource, source)), {resourcesById: indexResources(atlas.resources)});
+    status.hidden = true;
     get("source-catalog").hidden = false;
   } catch {
     status.textContent = "Impossibile caricare le risorse. Riprova a ricaricare la pagina.";
   }
 }
 
+function setupReturn(params) {
+  const previous = params.get("da");
+  if (!previous) return;
+  const [query, anchor] = previous.split("#");
+  if (!/^scheda-[a-z0-9-]+$/.test(anchor ?? "")) return;
+  const filters = new URLSearchParams(query);
+  const search = filters.toString();
+  const link = get("resource-return");
+  const catalogUrl = new URL("catalogo.html", location.href);
+  catalogUrl.search = search;
+  catalogUrl.hash = anchor;
+  link.href = catalogUrl.href;
+  link.textContent = "← Torna ai risultati";
+  const referrer = document.referrer;
+  const expected = new URL(catalogUrl);
+  expected.hash = "";
+  if (referrer !== expected.href || history.length <= 1) return;
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.back();
+  });
+}
+
 async function setupResourcePage() {
-  const id = new URLSearchParams(location.search).get("risorsa");
+  const params = new URLSearchParams(location.search);
+  const id = params.get("risorsa");
   const heading = get("resource-heading");
   const status = get("resource-status");
+  setupReturn(params);
   if (!id) {
     status.textContent = "Scegli una scheda dal catalogo o da un percorso pratico.";
     return;
   }
-
   status.textContent = "Caricamento della scheda…";
   try {
     const atlas = await loadAtlas();
@@ -204,14 +457,17 @@ async function setupResourcePage() {
       status.textContent = "Torna al catalogo per scegliere una risorsa.";
       return;
     }
-
     heading.textContent = resource.title;
     document.title = resource.title + " — AI Engineering Atlas";
     get("resource-detail").append(
-      resourceCard(resource, resourcesById, true),
-      internalLink("fonte.html?fonte=" + sourceSlug(resource.source), "Altre risorse di " + resource.source, "cta"),
+      resourceDetail(resource, resourcesById),
+      internalLink("fonte.html?fonte=" + slug(resource.source), "Altre risorse di " + resource.source, "cta"),
     );
-    status.textContent = "";
+    status.hidden = true;
+    if (location.hash === "#video") {
+      get("video")?.scrollIntoView();
+      get("video")?.querySelector("button, a")?.focus({preventScroll: true});
+    }
   } catch {
     status.textContent = "Impossibile caricare la scheda. Riprova a ricaricare la pagina.";
   }
@@ -220,6 +476,8 @@ async function setupResourcePage() {
 const homeData = get("atlas-data");
 if (homeData) {
   setupHome(JSON.parse(homeData.textContent));
+} else if (get("catalog-heading")) {
+  setupFullCatalog();
 } else if (get("source-heading")) {
   setupSourcePage();
 } else if (get("resource-heading")) {

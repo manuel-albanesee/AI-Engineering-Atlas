@@ -8,7 +8,7 @@ Curato da Manuel Albanese.
 
 ## Consultazione
 
-La [home dell’Atlas](https://manuel-albanesee.github.io/AI-Engineering-Atlas/) raccoglie il catalogo ricercabile, i filtri per fonte, argomento e formato, la roadmap, i percorsi pratici, il glossario e lo storico. Le card della sezione Fonti aprono pagine dedicate. Le schede collegate e i percorsi pratici hanno URL diretti. Le schede mostrano il collegamento al materiale originale e il motivo di ogni rimando editoriale.
+La [home dell’Atlas](https://manuel-albanesee.github.io/AI-Engineering-Atlas/) raccoglie i percorsi pratici, le risorse in evidenza e le fonti. Il [catalogo](https://manuel-albanesee.github.io/AI-Engineering-Atlas/catalogo.html) ha filtri e ricerca condivisibili tramite URL. Ogni risorsa ha una scheda con la fonte originale e, se presente, il player integrato o un link per vedere il video sul sito originale.
 
 GitHub Pages pubblica dalla radice di `main`. Per un’anteprima locale, esegui `python -m http.server` dalla radice del repository e apri `http://localhost:8000/`.
 
@@ -32,3 +32,5 @@ Il talk [Why Agentic Systems Need Ontologies](https://www.youtube.com/watch?v=Si
 Il catalogo JSON è incorporato nel blocco `script#atlas-data` di `index.html`. Aggiornare `resources`, `updated` e `history`, mantenendo URL univoci e struttura esistente. Verificare fonti primarie e date; distinguere preprint, documentazione, esperimenti e divulgazione. Non inventare metriche o risultati. Conservare lo storico e non effettuare commit in assenza di novità rilevanti.
 
 Conservare gli `id` pubblicati perché servono agli URL delle schede e ai link dei percorsi pratici. Ogni voce di `related` rimanda all’`id` di una scheda e contiene il motivo del collegamento in `reason`.
+
+`videoEmbed` accetta un URL YouTube verificato per i talk con pagina testuale separata, oppure `false` per un video con incorporamento disabilitato. Conservare `videoUrl` per il materiale video collegato alla fonte.
