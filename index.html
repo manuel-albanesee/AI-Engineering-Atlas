@@ -5,28 +5,42 @@
 <meta name="description" content="Selezione personale di risorse AI Engineering per la produzione industriale e lo sviluppo software, curata da Manuel Albanese.">
 <title>AI Engineering Atlas — Manuel Albanese</title>
 <link rel="stylesheet" href="assets/atlas.css?v=corsi-anteprime-1">
+<link rel="stylesheet" href="assets/editorial.css?v=1">
 <script src="assets/atlas.js?v=corsi-anteprime-1" defer></script></head>
-<body><a class="skip" href="#main">Salta al contenuto</a>
-<header><div class="wrap nav"><a class="brand mono" href="#top"><span>◈</span> AI / ATLAS</a><nav aria-label="Navigazione principale"><a href="catalogo.html">Catalogo</a><a href="#percorsi-pratici">Percorsi</a><a href="#corsi">Corsi</a><a href="#in-evidenza">In evidenza</a><a href="#fonti">Fonti</a></nav></div></header>
+<body class="atlas-home"><a class="skip" href="#main">Salta al contenuto</a>
+<header><div class="wrap nav"><a class="brand mono" href="#top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-title">AI Engineering Atlas</span></a><nav aria-label="Navigazione principale"><a href="catalogo.html">Catalogo</a><a href="#percorsi-pratici">Percorsi</a><a href="#corsi">Corsi</a><a href="#in-evidenza">In evidenza</a><a href="#fonti">Fonti</a></nav></div></header>
 <main id="main" tabindex="-1" class="wrap">
   <div class="atlas-hero" id="top">
+    <div class="atlas-hero-copy">
     <div class="eyebrow">A cura di Manuel Albanese</div>
-    <h1>AI Engineering <span>Atlas.</span></h1>
+    <h1><span>AI</span> <span>Engineering</span> <span>Atlas</span></h1>
     <p>Risorse per progettare, mettere in produzione e valutare sistemi AI, dai modelli di dominio ai test delle skill.</p>
     <form class="atlas-search" action="catalogo.html" method="get" role="search" aria-label="Cerca nel catalogo">
       <label for="home-query">Cerca nel catalogo</label>
       <div class="search-line"><input id="home-query" name="q" type="search" placeholder="Titolo, autore o tema" aria-describedby="home-count"><button type="submit" class="primary">Cerca</button></div>
     </form>
     <p class="catalog-total" id="home-count"><span id="total">—</span> risorse nel catalogo · <a href="catalogo.html">Esplora tutte le risorse</a></p>
+    </div>
+    <div class="atlas-map" aria-label="Mappa dei percorsi pratici">
+      <img src="assets/atlas-map.webp" width="1200" height="800" alt="" fetchpriority="high">
+      <a class="map-pin map-pin-ontology" href="percorso-ontologie.html">Ontologie</a>
+      <a class="map-pin map-pin-retrieval" href="percorso-retrieval.html">Retrieval</a>
+      <a class="map-pin map-pin-evals" href="percorso-evals-skill.html">Evals delle skill</a>
+    </div>
   </div>
   <section id="percorso" aria-labelledby="percorsi-pratici">
     <h2 id="percorsi-pratici">Percorsi pratici</h2>
     <div class="grid practical-paths">
-      <article class="card"><h3><a href="percorso-ontologie.html">Quando mi serve un’ontologia?</a></h3><p>Modella un intervento di manutenzione e verifica sei esiti attesi con regole di dominio.</p></article>
-      <article class="card"><h3><a href="percorso-retrieval.html">Come miglioro il retrieval di un agente?</a></h3><p>Confronta BM25 e ricerca agentica sulle stesse query. Misura il recall@5 e le evidenze perse dal contesto finale.</p></article>
-      <article class="card"><h3><a href="percorso-evals-skill.html">Come verifico che una skill migliori il lavoro?</a></h3><p>Esegui gli stessi compiti con e senza la skill e applica soglie per qualità, costo e falsi trigger.</p></article>
+      <article class="card"><h3><a href="percorso-ontologie.html" title="Quando mi serve un’ontologia?">Ontologie <span aria-hidden="true">→</span></a></h3><p>Modella un intervento di manutenzione e verifica sei esiti attesi con regole di dominio.</p></article>
+      <article class="card"><h3><a href="percorso-retrieval.html" title="Come miglioro il retrieval di un agente?">Retrieval <span aria-hidden="true">→</span></a></h3><p>Confronta BM25 e ricerca agentica sulle stesse query. Misura il recall@5 e le evidenze perse dal contesto finale.</p></article>
+      <article class="card"><h3><a href="percorso-evals-skill.html" title="Come verifico che una skill migliori il lavoro?">Evals delle skill <span aria-hidden="true">→</span></a></h3><p>Esegui gli stessi compiti con e senza la skill e applica soglie per qualità, costo e falsi trigger.</p></article>
     </div>
     <a href="#roadmap-generale">Consulta la roadmap generale ↓</a>
+  </section>
+  <section id="catalogo" aria-labelledby="anteprime-heading">
+    <h2 id="anteprime-heading">Dal catalogo</h2>
+    <div id="previews" class="grid"></div>
+    <div class="resource-actions"><a class="cta primary" href="catalogo.html">Apri il catalogo completo</a><a class="cta" href="catalogo.html?fonte=Selezione+personale">Video consigliati</a><a class="cta" href="catalogo.html?argomento=Evals">Risorse sugli evals</a></div>
   </section>
   <section id="corsi" aria-labelledby="corsi-heading">
     <h2 id="corsi-heading">Corsi</h2>
@@ -44,11 +58,6 @@
       <div class="resource-actions"><a href="risorsa.html?risorsa=frank-coyle-ontologies">Apri la scheda</a><a href="https://ai.engineer/talks/Sir59K8ZDPU-ontologies-for-agentic-systems#2-build-a-domain-model-that-can-evolve">Capitoli e approfondimento ↗</a></div>
       <div id="featured-related"></div>
     </article>
-  </section>
-  <section id="catalogo" aria-labelledby="anteprime-heading">
-    <h2 id="anteprime-heading">Dal catalogo</h2>
-    <div id="previews" class="grid"></div>
-    <div class="resource-actions"><a class="cta primary" href="catalogo.html">Apri il catalogo completo</a><a class="cta" href="catalogo.html?fonte=Selezione+personale">Video consigliati</a><a class="cta" href="catalogo.html?argomento=Evals">Risorse sugli evals</a></div>
   </section>
   <section id="fonti" aria-labelledby="fonti-heading">
     <h2 id="fonti-heading">Fonti e metodo</h2>

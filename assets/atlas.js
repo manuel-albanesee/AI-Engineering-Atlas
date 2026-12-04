@@ -262,25 +262,27 @@ function sourcePreview(resource) {
 
 function resourceDetail(resource, resourcesById) {
   const article = element("article", undefined, "card resource-detail");
-  article.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
-  if (resource.author) article.append(element("p", resource.author, "resource-byline"));
-  article.append(element("p", resource.description));
+  const content = element("div", undefined, "resource-primary");
+  content.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
+  if (resource.author) content.append(element("p", resource.author, "resource-byline"));
+  content.append(element("p", resource.description));
   const notice = accessNotice(resource);
-  if (notice) article.append(element("p", notice, "note"));
+  if (notice) content.append(element("p", notice, "note"));
   const embedded = canEmbed(resource);
   if (!embedded && !youtubeId(resource.url)) {
     const preview = sourcePreview(resource);
-    if (preview) article.append(preview);
+    if (preview) content.append(preview);
   }
   const membership = pathLinks(resource);
-  if (membership) article.append(membership);
+  if (membership) content.append(membership);
   const evidence = element("dl", undefined, "evidence-list");
   evidence.append(element("dt", "Tipo di evidenza"), element("dd", resource.evidence),
     element("dt", "Verifica"), element("dd", resource.verification));
-  article.append(evidence);
-  if (embedded) article.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
+  content.append(evidence);
+  if (embedded) content.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
   const video = videoSection(resource);
-  if (video) article.append(video);
+  if (video) content.append(video);
+  article.append(content);
   const related = readingLinks(resource, resourcesById, true);
   if (related) article.append(related);
   return article;
