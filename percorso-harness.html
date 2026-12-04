@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Progetta gli strumenti, i limiti e i controlli di un agente.">
+  <title>Progetta l’ambiente di lavoro di un agente — AI Engineering Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css?v=catalogo-1">
+<link rel="stylesheet" href="assets/editorial.css?v=ux-2">
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand mono" href="./"><span class="brand-mark" aria-hidden="true"></span><span class="brand-title">AI Engineering Atlas</span></a>
+      <nav aria-label="Navigazione principale">
+        <a href="catalogo.html">Catalogo</a>
+        <a href="./#percorsi-pratici">Percorsi</a>
+        <a href="./#corsi">Corsi</a>
+        <a href="./#in-evidenza">In evidenza</a>
+        <a href="./#fonti">Fonti</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap reading-page">
+    <section aria-labelledby="reading-heading">
+      <a href="./#percorsi-pratici">← Tutti i percorsi pratici</a>
+      <h1 id="reading-heading">Progetta l’ambiente di lavoro di un agente</h1>
+      <p class="intro">L’harness è il software che assegna il compito all’agente, gli mette a disposizione gli strumenti e controlla cosa succede durante l’esecuzione.</p>
+      <h2>Risorse in ordine</h2>
+      <ol class="reading-steps">
+        <li class="card"><h3><a href="risorsa.html?risorsa=url-t673vl">Harness Engineering — Ryan Lopopolo</a></h3><p>Individua un controllo automatico e una decisione da lasciare a una persona.</p></li>
+        <li class="card"><h3><a href="risorsa.html?risorsa=url-1nzzswl">Model Context Protocol</a></h3><p>Scegli uno strumento di sola lettura. Definisci quali input accetta e quali dati deve restituire.</p></li>
+        <li class="card"><h3><a href="risorsa.html?risorsa=url-1smtdwu">Running a Fleet of AI Agents</a></h3><p>Decidi chi assegna il compito, come registrare l’esito e quando chiedere un intervento umano.</p></li>
+      </ol>
+    </section>
+    <section aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Prova pratica</h2>
+      <p>Assegna all’agente il riepilogo di un ticket di manutenzione simulato. Dagli uno strumento che legge solo il ticket assegnato. Fai produrre un riepilogo con priorità proposta e informazioni mancanti. Imposta un massimo di due tentativi di lettura e richiedi una verifica umana se mancano dati o se il ticket resta irraggiungibile.</p>
+      <h3>Criterio di riuscita</h3>
+      <p>Prova con un ticket completo, uno incompleto e uno irraggiungibile. Verifica che il primo produca un riepilogo tracciabile, che il secondo segnali i dati mancanti e che il terzo si fermi al limite previsto. Registra le chiamate allo strumento e il motivo dell’arresto.</p>
+      <h3>Approfondimento sulle skill</h3>
+      <p><a href="percorso-evals-skill.html">Verifica se una skill migliora il risultato</a> confrontando gli stessi compiti con e senza la skill.</p>
+    </section>
+  </main>
+  <footer class="wrap">AI Engineering Atlas · A cura di Manuel Albanese</footer>
+</body>
+</html>
