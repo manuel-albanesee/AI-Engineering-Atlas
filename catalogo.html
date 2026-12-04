@@ -6,14 +6,20 @@
   <meta name="description" content="Cerca e filtra le risorse di AI Engineering Atlas.">
   <title>Catalogo — AI Engineering Atlas</title>
   <link rel="stylesheet" href="assets/atlas.css?v=corsi-anteprime-1">
-<link rel="stylesheet" href="assets/editorial.css?v=1">
-  <script src="assets/atlas.js?v=corsi-anteprime-1" defer></script>
+<link rel="stylesheet" href="assets/editorial.css?v=ux-2">
+  <script src="assets/atlas.js?v=ux-2" defer></script>
 </head>
 <body class="catalog-view">
   <a class="skip" href="#main">Salta al contenuto</a>
   <header><div class="wrap nav">
     <a class="brand mono" href="./"><span class="brand-mark" aria-hidden="true"></span><span class="brand-title">AI Engineering Atlas</span></a>
-    <nav aria-label="Navigazione principale"><a href="catalogo.html" aria-current="page">Catalogo</a><a href="./#percorsi-pratici">Percorsi</a><a href="./#fonti">Fonti</a></nav>
+    <nav aria-label="Navigazione principale">
+        <a href="catalogo.html" aria-current="page">Catalogo</a>
+        <a href="./#percorsi-pratici">Percorsi</a>
+        <a href="./#corsi">Corsi</a>
+        <a href="./#in-evidenza">In evidenza</a>
+        <a href="./#fonti">Fonti</a>
+      </nav>
   </div></header>
   <main id="main" class="wrap catalog-page" tabindex="-1">
     <h1 id="catalog-heading">Catalogo delle risorse</h1>
@@ -31,7 +37,7 @@
             <div><label for="topic">Argomento</label><select id="topic"><option value="">Tutti</option></select></div>
             <div><label for="type">Formato</label><select id="type"><option value="">Tutti</option></select></div>
             <div><label for="source">Fonte</label><select id="source"><option value="">Tutte</option></select></div>
-            <button type="button" id="reset">Azzera filtri</button>
+            <button type="button" id="reset">Azzera ricerca e filtri</button>
           </aside>
         </div>
         <section class="catalog-results" aria-labelledby="results-heading">

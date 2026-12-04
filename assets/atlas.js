@@ -350,8 +350,13 @@ function setupCatalog(resources, {fullCatalog = false, resourcesById} = {}) {
   }
 
   function refresh() {
+    const layout = fullCatalog && document.querySelector(".catalog-layout");
+    const wasBelowStart = layout && layout.getBoundingClientRect().top < 0;
     if (fullCatalog) updateUrl();
     render();
+    if (wasBelowStart) {
+      window.scrollTo({top: window.scrollY + layout.getBoundingClientRect().top, behavior: "instant"});
+    }
   }
 
   query.addEventListener("input", refresh);
@@ -375,6 +380,17 @@ function setupCatalog(resources, {fullCatalog = false, resourcesById} = {}) {
     get("catalog-search").addEventListener("submit", event => {
       event.preventDefault();
       refresh();
+    });
+    const toolbar = document.querySelector(".catalog-toolbar");
+    const observer = new ResizeObserver(() => {
+      document.body.style.setProperty("--toolbar-height", toolbar.offsetHeight + "px");
+    });
+    observer.observe(toolbar);
+    toolbar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && get("filters").dataset.open === "true" && get("filters-toggle").getClientRects().length) {
+        get("filters-toggle").click();
+        get("filters-toggle").focus();
+      }
     });
     get("filters-toggle").addEventListener("click", event => {
       const panel = get("filters");
