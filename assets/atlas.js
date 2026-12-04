@@ -110,34 +110,19 @@ function videoSection(resource) {
     return section;
   }
 
-  const button = element("button", "Riproduci qui", "primary");
-  button.type = "button";
   const mount = element("div", undefined, "video-frame");
-  mount.id = "video-player";
-  mount.hidden = true;
-  button.setAttribute("aria-controls", mount.id);
-  button.setAttribute("aria-expanded", "false");
-  button.addEventListener("click", () => {
-    const open = mount.hidden;
-    mount.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Chiudi il player" : "Riproduci qui";
-    if (!open) {
-      mount.replaceChildren();
-      return;
-    }
-    const frame = element("iframe");
-    frame.title = "Video YouTube: " + resource.title;
-    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    mount.append(frame);
-    frame.focus();
-  });
+  const frame = element("iframe");
+  frame.title = "Video YouTube: " + resource.title;
+  frame.src = "https://www.youtube-nocookie.com/embed/" + id;
+  frame.loading = "lazy";
+  frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  mount.append(frame);
+
   const actions = element("div", undefined, "resource-actions");
-  actions.append(button, watch);
-  section.append(actions, mount);
+  actions.append(watch);
+  section.append(mount, actions);
   return section;
 }
 
@@ -266,6 +251,8 @@ function resourceDetail(resource, resourcesById) {
   content.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
   if (resource.author) content.append(element("p", resource.author, "resource-byline"));
   content.append(element("p", resource.description));
+  const video = videoSection(resource);
+  if (video) content.append(video);
   const notice = accessNotice(resource);
   if (notice) content.append(element("p", notice, "note"));
   const embedded = canEmbed(resource);
@@ -280,8 +267,6 @@ function resourceDetail(resource, resourcesById) {
     element("dt", "Verifica"), element("dd", resource.verification));
   content.append(evidence);
   if (embedded) content.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
-  const video = videoSection(resource);
-  if (video) content.append(video);
   article.append(content);
   const related = readingLinks(resource, resourcesById, true);
   if (related) article.append(related);
@@ -558,7 +543,7 @@ async function setupResourcePage() {
     status.hidden = true;
     if (location.hash === "#video") {
       get("video")?.scrollIntoView();
-      get("video")?.querySelector("button, a")?.focus({preventScroll: true});
+      get("video")?.querySelector("iframe, a")?.focus({preventScroll: true});
     }
   } catch {
     status.textContent = "Impossibile caricare la scheda. Riprova a ricaricare la pagina.";
