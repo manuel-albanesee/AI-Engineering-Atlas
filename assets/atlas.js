@@ -439,8 +439,6 @@ function setupHome(atlas) {
   if (featured) {
     const related = readingLinks(featured, resourcesById);
     if (related) get("featured-related").append(related);
-    const video = videoSection(featured);
-    if (video) get("featured-video").append(video);
   }
 }
 
