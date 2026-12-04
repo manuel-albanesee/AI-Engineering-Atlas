@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cerca e filtra le risorse di AI Engineering Atlas.">
   <title>Catalogo — AI Engineering Atlas</title>
-  <link rel="stylesheet" href="assets/atlas.css?v=catalogo-1">
+  <link rel="stylesheet" href="assets/atlas.css?v=catalogo-2">
   <script src="assets/atlas.js?v=catalogo-1" defer></script>
 </head>
-<body>
+<body class="catalog-view">
   <a class="skip" href="#main">Salta al contenuto</a>
   <header><div class="wrap nav">
     <a class="brand mono" href="./"><span>◈</span> AI / ATLAS</a>
@@ -18,19 +18,21 @@
     <h1 id="catalog-heading">Catalogo delle risorse</h1>
     <p id="catalog-status" role="status">Caricamento delle risorse…</p>
     <div id="catalog" hidden>
-      <form class="atlas-search catalog-search" id="catalog-search" action="catalogo.html" method="get" role="search" aria-label="Cerca nel catalogo">
-        <label for="query">Cerca</label>
-        <div class="search-line"><input id="query" name="q" type="search" placeholder="Titolo, autore o tema"><button type="submit" class="primary">Cerca</button></div>
-      </form>
       <div class="catalog-layout">
-        <button type="button" class="filter-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">Filtri</button>
-        <aside id="filters" class="filter-panel card" aria-labelledby="filters-heading" data-open="false">
-          <h2 id="filters-heading">Filtri</h2>
-          <div><label for="topic">Argomento</label><select id="topic"><option value="">Tutti</option></select></div>
-          <div><label for="type">Formato</label><select id="type"><option value="">Tutti</option></select></div>
-          <div><label for="source">Fonte</label><select id="source"><option value="">Tutte</option></select></div>
-          <button type="button" id="reset">Azzera filtri</button>
-        </aside>
+        <div class="catalog-toolbar">
+          <form class="atlas-search catalog-search" id="catalog-search" action="catalogo.html" method="get" role="search" aria-label="Cerca nel catalogo">
+            <label for="query">Cerca</label>
+            <div class="search-line"><input id="query" name="q" type="search" placeholder="Titolo, autore o tema"><button type="submit" class="primary">Cerca</button></div>
+          </form>
+          <button type="button" class="filter-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">Filtri</button>
+          <aside id="filters" class="filter-panel card" aria-labelledby="filters-heading" data-open="false">
+            <h2 id="filters-heading">Filtri</h2>
+            <div><label for="topic">Argomento</label><select id="topic"><option value="">Tutti</option></select></div>
+            <div><label for="type">Formato</label><select id="type"><option value="">Tutti</option></select></div>
+            <div><label for="source">Fonte</label><select id="source"><option value="">Tutte</option></select></div>
+            <button type="button" id="reset">Azzera filtri</button>
+          </aside>
+        </div>
         <section class="catalog-results" aria-labelledby="results-heading">
           <h2 id="results-heading" class="visually-hidden">Risultati di ricerca</h2>
           <p id="count" role="status"></p>
