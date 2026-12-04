@@ -90,10 +90,23 @@ function videoSection(resource) {
   section.id = "video";
   const watch = externalLink("https://www.youtube.com/watch?v=" + id, "Guarda su YouTube ↗");
   if (!canEmbed(resource)) {
-    const message = resource.videoEmbed === false
-      ? "Per questo video il player integrato non è disponibile."
-      : "Il video è disponibile sulla piattaforma originale.";
-    section.append(element("p", message), watch);
+    const poster = element("img", undefined, "video-poster-image");
+    poster.alt = "";
+    poster.loading = "lazy";
+    poster.decoding = "async";
+    poster.referrerPolicy = "no-referrer";
+    poster.addEventListener("error", () => poster.remove(), {once: true});
+    poster.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
+
+    const caption = element("span", undefined, "video-poster-caption");
+    caption.append(
+      element("span", "Incorporamento disattivato dal proprietario", "video-poster-status"),
+      element("strong", "Guarda su YouTube ↗", "video-poster-action"),
+    );
+    watch.className = "video-poster";
+    watch.textContent = "";
+    watch.append(poster, caption);
+    section.append(watch);
     return section;
   }
 
@@ -255,7 +268,7 @@ function resourceDetail(resource, resourcesById) {
   const notice = accessNotice(resource);
   if (notice) article.append(element("p", notice, "note"));
   const embedded = canEmbed(resource);
-  if (!embedded) {
+  if (!embedded && !youtubeId(resource.url)) {
     const preview = sourcePreview(resource);
     if (preview) article.append(preview);
   }
@@ -266,10 +279,8 @@ function resourceDetail(resource, resourcesById) {
     element("dt", "Verifica"), element("dd", resource.verification));
   article.append(evidence);
   if (embedded) article.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
-  if (embedded || !youtubeId(resource.url)) {
-    const video = videoSection(resource);
-    if (video) article.append(video);
-  }
+  const video = videoSection(resource);
+  if (video) article.append(video);
   const related = readingLinks(resource, resourcesById, true);
   if (related) article.append(related);
   return article;
