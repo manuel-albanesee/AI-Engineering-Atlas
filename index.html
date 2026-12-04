@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Selezione personale di risorse AI Engineering per la produzione industriale e lo sviluppo software, curata da Manuel Albanese.">
 <title>AI Engineering Atlas — Manuel Albanese</title>
-<link rel="stylesheet" href="assets/atlas.css?v=catalogo-1">
-<script src="assets/atlas.js?v=catalogo-1" defer></script></head>
+<link rel="stylesheet" href="assets/atlas.css?v=corsi-anteprime-1">
+<script src="assets/atlas.js?v=corsi-anteprime-1" defer></script></head>
 <body><a class="skip" href="#main">Salta al contenuto</a>
-<header><div class="wrap nav"><a class="brand mono" href="#top"><span>◈</span> AI / ATLAS</a><nav aria-label="Navigazione principale"><a href="catalogo.html">Catalogo</a><a href="#percorsi-pratici">Percorsi</a><a href="#in-evidenza">In evidenza</a><a href="#fonti">Fonti</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand mono" href="#top"><span>◈</span> AI / ATLAS</a><nav aria-label="Navigazione principale"><a href="catalogo.html">Catalogo</a><a href="#percorsi-pratici">Percorsi</a><a href="#corsi">Corsi</a><a href="#in-evidenza">In evidenza</a><a href="#fonti">Fonti</a></nav></div></header>
 <main id="main" tabindex="-1" class="wrap">
   <div class="atlas-hero" id="top">
     <div class="eyebrow">A cura di Manuel Albanese</div>
@@ -27,6 +27,11 @@
       <article class="card"><h3><a href="percorso-evals-skill.html">Come verifico che una skill migliori il lavoro?</a></h3><p>Esegui gli stessi compiti con e senza la skill e applica soglie per qualità, costo e falsi trigger.</p></article>
     </div>
     <a href="#roadmap-generale">Consulta la roadmap generale ↓</a>
+  </section>
+  <section id="corsi" aria-labelledby="corsi-heading">
+    <h2 id="corsi-heading">Corsi</h2>
+    <div id="course-list" class="grid courses-grid"></div>
+    <a class="cta" href="catalogo.html?formato=Corso">Tutti i corsi nel catalogo ↗</a>
   </section>
   <section id="in-evidenza" aria-labelledby="scelta-manuel">
     <h2 id="scelta-manuel">La scelta di Manuel</h2>
@@ -1095,6 +1100,7 @@
       "type": "Documentazione",
       "title": "DSPy",
       "url": "https://dspy.ai/",
+      "previewImage": "https://dspy.ai/current/assets/images/social-zensical/8a5edab282632443.png",
       "topic": "Evals",
       "description": "Ottimizzazione e valutazione di programmi basati su modelli.",
       "added": "2026-12-02",
@@ -1132,7 +1138,8 @@
           "id": "url-sjvt89",
           "reason": "Dopo la lezione su framework e orchestrazione, consulta la documentazione di DSPy per ritrovare firme, moduli e ottimizzatori in una pipeline concreta."
         }
-      ]
+      ],
+      "provider": "Stanford University"
     },
     {
       "source": "Fondamenti",
@@ -1420,9 +1427,68 @@
           "reason": "Dopo avere distinto i tre strumenti, passa a Norouzi per riconoscere e correggere errori nel modello di un dominio."
         }
       ]
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Corso",
+      "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "id": "claude-academy-building-with-the-claude-api",
+      "title": "Building with the Claude API",
+      "topic": "Harness",
+      "description": "67 lezioni · circa 9 ore. Costruisci applicazioni con l’API Claude e studia uso degli strumenti, RAG, agenti, MCP e valutazioni.",
+      "related": [
+        {
+          "id": "stanford-cs329z-engineering-ai-agents",
+          "reason": "Affianca gli esempi con l’API Claude al corso Stanford per confrontare gli stessi componenti in contesti diversi."
+        }
+      ],
+      "author": "Claude Academy (Anthropic)",
+      "provider": "Claude Academy",
+      "added": "2026-12-04",
+      "verification": "Pagina ufficiale e programma verificati · 2026-12-04",
+      "evidence": "Corso online di Anthropic"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Corso",
+      "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "id": "claude-academy-introduction-to-model-context-protocol",
+      "title": "Introduction to Model Context Protocol",
+      "topic": "Harness",
+      "description": "10 lezioni · circa 1 ora. Costruisci un server e un client MCP con l’SDK Python e familiarizza con strumenti, risorse e prompt.",
+      "author": "Claude Academy (Anthropic)",
+      "provider": "Claude Academy",
+      "added": "2026-12-04",
+      "verification": "Pagina ufficiale e programma verificati · 2026-12-04",
+      "evidence": "Corso online di Anthropic"
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Corso",
+      "url": "https://academy.claude.com/courses/introduction-to-evals",
+      "id": "claude-academy-introduction-to-evals",
+      "title": "Introduction to evals",
+      "topic": "Evals",
+      "description": "4 lezioni · circa 1 ora. Prepara casi con risultati attesi, definisci una soglia di qualità e confronta i modelli in base al costo per compito.",
+      "related": [
+        {
+          "id": "skill-evals",
+          "reason": "Dopo aver definito i casi di test, confronta il metodo con un talk dedicato alla valutazione delle skill."
+        }
+      ],
+      "author": "Claude Academy (Anthropic)",
+      "provider": "Claude Academy",
+      "added": "2026-12-04",
+      "verification": "Pagina ufficiale e programma verificati · 2026-12-04",
+      "evidence": "Corso online di Anthropic"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-04",
+      "summary": "Aggiunta la sezione Corsi con Stanford e tre corsi Claude Academy. Introdotte le anteprime cliccabili nelle schede delle fonti.",
+      "count": 107
+    },
     {
       "date": "2026-12-04",
       "summary": "Aggiunto il corso Stanford CS 329Z: Engineering AI Agents con la prima lezione pubblica e collegamenti ad Anthropic e DSPy.",

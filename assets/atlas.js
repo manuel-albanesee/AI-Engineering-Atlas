@@ -203,6 +203,50 @@ function resourceCard(resource, { fromCatalog = false, preview = false, resource
   return row;
 }
 
+const sourceActions = {
+  Documentazione: "Apri la documentazione",
+  Repository: "Esplora il repository",
+  Paper: "Leggi il paper",
+  Articolo: "Leggi l’articolo",
+  Corso: "Apri il programma",
+  Profili: "Apri il sito originale",
+};
+
+function sourcePreview(resource) {
+  const directlyOnYouTube = Boolean(youtubeId(resource.url));
+  const action = directlyOnYouTube ? "Guarda su YouTube" : (sourceActions[resource.type] ?? "Apri la fonte originale");
+  const link = externalLink(resource.url, undefined, "link-preview");
+  if (link.tagName !== "A") return null;
+  const target = new URL(link.href);
+
+  if (resource.previewImage) {
+    try {
+      const thumbnail = new URL(resource.previewImage);
+      if (thumbnail.protocol === "https:" && thumbnail.origin === target.origin) {
+        const image = element("img", undefined, "link-preview-image");
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        image.addEventListener("error", () => image.remove(), {once: true});
+        image.src = thumbnail.href;
+        link.append(image);
+      }
+    } catch {
+      // The title and destination are enough to render the preview.
+    }
+  }
+
+  const caption = element("span", undefined, "link-preview-caption");
+  caption.append(
+    element("span", target.hostname.replace(/^www\./, ""), "link-preview-domain"),
+    element("strong", resource.title, "link-preview-title"),
+    element("span", action + " ↗", "link-preview-action"),
+  );
+  link.append(caption);
+  return link;
+}
+
 function resourceDetail(resource, resourcesById) {
   const article = element("article", undefined, "card resource-detail");
   article.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
@@ -210,14 +254,22 @@ function resourceDetail(resource, resourcesById) {
   article.append(element("p", resource.description));
   const notice = accessNotice(resource);
   if (notice) article.append(element("p", notice, "note"));
+  const embedded = canEmbed(resource);
+  if (!embedded) {
+    const preview = sourcePreview(resource);
+    if (preview) article.append(preview);
+  }
   const membership = pathLinks(resource);
   if (membership) article.append(membership);
   const evidence = element("dl", undefined, "evidence-list");
   evidence.append(element("dt", "Tipo di evidenza"), element("dd", resource.evidence),
     element("dt", "Verifica"), element("dd", resource.verification));
-  article.append(evidence, externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
-  const video = videoSection(resource);
-  if (video) article.append(video);
+  article.append(evidence);
+  if (embedded) article.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
+  if (embedded || !youtubeId(resource.url)) {
+    const video = videoSection(resource);
+    if (video) article.append(video);
+  }
   const related = readingLinks(resource, resourcesById, true);
   if (related) article.append(related);
   return article;
@@ -348,6 +400,19 @@ function setupHome(atlas) {
     const count = Number.isInteger(entry.count) ? " (" + entry.count + " risorse)" : "";
     get("history").append(element("li", entry.date + " — " + entry.summary + count));
   }
+  const courses = get("course-list");
+  if (courses) {
+    for (const resource of atlas.resources.filter(resource => resource.type === "Corso")) {
+      const card = element("article", undefined, "card");
+      const heading = element("h3");
+      heading.append(internalLink(resourceHref(resource), resource.title));
+      card.append(
+        element("div", resource.provider ?? resource.author ?? resource.source, "eyebrow"),
+        heading, element("p", resource.description),
+      );
+      courses.append(card);
+    }
+  }
   for (const id of previews) {
     const resource = resourcesById.get(id);
     if (resource) get("previews").append(resourceCard(resource, {preview: true}));
@@ -367,7 +432,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=catalogo-1");
+  const response = await fetch("index.html?v=corsi-anteprime-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
