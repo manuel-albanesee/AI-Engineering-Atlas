@@ -79,7 +79,7 @@
 </main><footer><div class="wrap">AI Engineering Atlas · Curated by <a href="https://github.com/manuel-albanesee">Manuel Albanese</a> · Selezione personale indipendente. I diritti dei materiali appartengono ai rispettivi autori.</div></footer>
 <script id="atlas-data" type="application/json">
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "resources": [
     {
       "source": "Jake Van Clief",
@@ -1015,7 +1015,14 @@
       "description": "Pattern di progettazione agentica.",
       "added": "2026-12-02",
       "verification": "Fonte primaria riconfermata · 2026-12-02",
-      "evidence": "Articolo tecnico di Anthropic"
+      "evidence": "Articolo tecnico di Anthropic",
+      "id": "url-11ko12u",
+      "related": [
+        {
+          "id": "stanford-cs329z-engineering-ai-agents",
+          "reason": "Il corso Stanford usa questo articolo nella lezione sui pattern agentici. Parti dal programma per trovare la lezione e seguire gli esempi di progettazione."
+        }
+      ]
     },
     {
       "source": "Fondamenti",
@@ -1092,7 +1099,40 @@
       "description": "Ottimizzazione e valutazione di programmi basati su modelli.",
       "added": "2026-12-02",
       "verification": "Fonte primaria riconfermata · 2026-12-02",
-      "evidence": "Fonte di riferimento"
+      "evidence": "Fonte di riferimento",
+      "id": "url-sjvt89",
+      "related": [
+        {
+          "id": "stanford-cs329z-engineering-ai-agents",
+          "reason": "Il corso Stanford mostra DSPy nella lezione su framework e orchestrazione. Affianca la dimostrazione alla documentazione per vedere come firme, moduli e ottimizzatori lavorano insieme."
+        }
+      ]
+    },
+    {
+      "source": "Fondamenti",
+      "type": "Corso",
+      "title": "CS 329Z: Engineering AI Agents",
+      "url": "https://cs329z.stanford.edu/",
+      "topic": "Harness",
+      "description": "Corso magistrale di Stanford, autunno 2026. Si parte da RAG, uso di strumenti e cicli di esecuzione per progettare, ottimizzare e valutare sistemi agentici. Il sito pubblico raccoglie programma, letture, slide e registrazioni pubblicate. Il link YouTube in scheda apre la prima lezione, di Diyi Yang, sulla struttura degli agenti e sulla distinzione tra workflow e agenti.",
+      "author": "Diyi Yang · Michael Ryan · John Yang",
+      "added": "2026-12-04",
+      "verification": "Programma ufficiale, PDF e video della prima lezione verificati · 2026-12-04",
+      "evidence": "Corso universitario · Programma e materiali didattici",
+      "accessNote": "Programma e materiali pubblicati sono consultabili sul sito del corso. Canvas richiede l’accesso Stanford.",
+      "videoUrl": "https://www.youtube.com/watch?v=DGI4vucR71w",
+      "videoEmbed": false,
+      "id": "stanford-cs329z-engineering-ai-agents",
+      "related": [
+        {
+          "id": "url-11ko12u",
+          "reason": "È una lettura del corso sui pattern di progettazione. Affiancala alla lezione per distinguere i workflow con passaggi predefiniti dagli agenti che scelgono la sequenza delle azioni."
+        },
+        {
+          "id": "url-sjvt89",
+          "reason": "Dopo la lezione su framework e orchestrazione, consulta la documentazione di DSPy per ritrovare firme, moduli e ottimizzatori in una pipeline concreta."
+        }
+      ]
     },
     {
       "source": "Fondamenti",
@@ -1383,6 +1423,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-04",
+      "summary": "Aggiunto il corso Stanford CS 329Z: Engineering AI Agents con la prima lezione pubblica e collegamenti ad Anthropic e DSPy.",
+      "count": 104
+    },
     {
       "date": "2026-12-03",
       "summary": "Riorganizzata la home, aggiunto il catalogo con filtri condivisibili e schede per tutte le risorse. Aggiunta la visione nel sito per i video compatibili.",
