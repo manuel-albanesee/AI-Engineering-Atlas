@@ -269,8 +269,15 @@ function resourceDetail(resource, resourcesById) {
       zoom.append(image);
       figure.append(zoom, caption);
       content.append(figure);
-    } else if (reference) {
+    } else if (reference?.url) {
       content.append(externalLink(reference.url, reference.label));
+    }
+    if (reference?.code) {
+      const block = element("pre", undefined, "note");
+      block.style.whiteSpace = "pre-wrap";
+      block.style.overflowWrap = "anywhere";
+      block.append(element("code", reference.code));
+      content.append(block);
     }
   }
   const video = videoSection(resource);
@@ -466,7 +473,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=jepa-full-1");
+  const response = await fetch("index.html?v=jepa-practice-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);

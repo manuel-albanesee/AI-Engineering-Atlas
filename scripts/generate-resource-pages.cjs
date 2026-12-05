@@ -17,7 +17,7 @@ if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id))
 
 const articleIds = new Set(ids.filter((id, index) => resources[index].sections?.length));
 for (const id of ids) {
-  const pageTemplate = articleIds.has(id) ? template.replace(/atlas\.js\?v=[^"]+/, "atlas.js?v=jepa-full-1") : template;
+  const pageTemplate = articleIds.has(id) ? template.replace(/atlas\.js\?v=[^"]+/, "atlas.js?v=jepa-practice-1") : template;
   const page = pageTemplate
     .replace("<head>", '<head>\n  <base href="../../">')
     .replace("<body>", '<body data-resource-id="' + id + '">')

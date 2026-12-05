@@ -1608,11 +1608,23 @@
           "Per generare didascalie, gli autori collegano encoder già addestrati a un decoder allenato su solo testo. Nella variante migliore, una mappa lineare con righe ortonormali è stimata su circa 30.000 coppie immagine–didascalia e il sistema raggiunge 0,838 CIDEr su COCO nella scala adottata dal paper. In un esperimento distinto stimano la mappa a partire da insiemi non appaiati: la JEPA testuale da 109 milioni di parametri ottiene il 64,4% top-5 su ImageNet-100, contro il 47,6% di Qwen3-8B rieseguito nello stesso protocollo. Le coppie interne a ciascuna modalità restano importanti per l’addestramento degli encoder."
         ],
         [
+          "Un encoder da 109 milioni supera modelli da 70–72 miliardi",
+          "Sulla metrica mutual 10-NN di WIT-1024, usando DINOv2 ViT-B come riferimento visivo, la JEPA testuale da 109 milioni ottiene 0,184, Qwen2.5-72B ottiene 0,154 e Llama-3-70B ottiene 0,151. È un confronto su quanto gli spazi di testo e immagini raggruppano allo stesso modo gli esempi. Gli autori hanno addestrato la JEPA del benchmark. Nella guida pratica trovi un esperimento distinto, che riusa encoder già pronti e misura la qualità del retrieval sul tuo archivio.",
+          {
+            "url": "https://arxiv.org/html/2610.39302v1#A3.T16",
+            "label": "Consulta la tabella 16 del paper"
+          }
+        ],
+        [
           "Una prova per chi costruisce sistemi",
           "Su un archivio di manutenzione, conserva due verbali scritti indipendentemente per ciascun incidente. Confronta coppie tra verbali distinti e coppie tra ritagli dello stesso verbale, fissando encoder, budget e protocollo. Separa addestramento, stima della mappa e test per incidente. Misura sia l’accordo dei vicini prima della mappa sia il recall@5 foto→verbale dopo averla stimata. Inserisci tra i casi difficili guasti diversi sullo stesso tipo di macchina e lo stesso guasto descritto con termini diversi. Così puoi scoprire se stai imparando a riconoscere il guasto o soltanto il vocabolario di chi compila il verbale."
         ]
       ],
       "related": [
+        {
+          "id": "jepa-pratica-claude-code",
+          "reason": "Passa dalla teoria a una prova con Claude Code: cerca il verbale partendo dalla foto di un guasto e confronta due approcci con encoder congelati."
+        },
         {
           "id": "welch-labs-jepa-1",
           "reason": "Introduzione visiva alle motivazioni delle JEPA."
@@ -1622,9 +1634,81 @@
           "reason": "Completa il contesto della serie di Welch Labs."
         }
       ]
+    },
+    {
+      "id": "jepa-pratica-claude-code",
+      "title": "Dalla foto al verbale: una prova di retrieval multimodale con Claude Code",
+      "author": "AI Engineering Atlas",
+      "source": "Selezione personale",
+      "type": "Articolo",
+      "topic": "Rappresentazioni",
+      "added": "2026-12-05",
+      "url": "https://arxiv.org/html/2610.39302v1#S5",
+      "description": "Dato lo scatto di un guasto, trova il verbale corretto nell’archivio. Usa Claude Code per costruire un confronto tra un modello multimodale preaddestrato e due encoder congelati collegati da una mappa. I pesi dei modelli restano invariati.",
+      "verification": "Risultati dei benchmark verificati sulle tabelle 4 e 16 di arXiv:2610.39302v1. Il protocollo di manutenzione è un esercizio proposto dall’Atlas.",
+      "evidence": "Guida pratica ispirata alla sezione 5 del preprint di Randall Balestriero e Yann LeCun.",
+      "sections": [
+        [
+          "Il compito",
+          "La foto mostra olio che cola da una pompa. Nell’archivio ci sono due verbali della stessa macchina: uno riguarda una perdita, l’altro le vibrazioni. Il tuo programma deve portare in cima il verbale della perdita. Claude Code ti aiuta a scrivere ed eseguire il programma. La classifica deve venire dagli embedding, mentre il verbale atteso lo indichi tu. Parti con foto e testi simulati o autorizzati per l’elaborazione locale."
+        ],
+        [
+          "1. Prepara foto, verbali e risposte attese",
+          "Metti ogni foto in foto/ e ogni verbale in verbali/. Nel CSV usa un ID per intervento e segna quali coppie servono a stimare la mappa (fit) e quali a valutarla (test). Tieni nello stesso gruppo tutte le foto e i verbali dello stesso intervento, incluse copie e varianti. Usa ID neutri per i file, così il nome non suggerisce il guasto. Le righe qui sotto illustrano il formato. Servono altri casi per il confronto e almeno cinque verbali candidati per usare il risultato entro i primi cinque posti.",
+          {
+            "code": "intervento,foto,verbale_atteso,split\nINT-001,001.jpg,001.txt,fit\nINT-002,002.jpg,002.txt,fit\nINT-003,003.jpg,003.txt,test\nINT-004,004.jpg,004.txt,test"
+          }
+        ],
+        [
+          "2. Costruisci il riferimento con un modello multimodale",
+          "Usa un modello già addestrato che produce embedding confrontabili per immagini e testi, per esempio una variante di CLIP adatta alla lingua dei tuoi verbali. Calcola i vettori, normalizzali e ordina i verbali per similarità coseno con la foto. Usa lo stesso insieme di verbali candidati per tutti i metodi. Se il modello tronca testi lunghi, definisci in anticipo quali campi usare o come aggregare i punteggi dei frammenti. Il CSV serve a valutare la classifica dopo averla calcolata."
+        ],
+        [
+          "3. Collega due encoder congelati",
+          "Estrai un embedding per foto e uno per verbale con due encoder preaddestrati. Usa soltanto le coppie fit per stimare la trasformazione da vettori visivi a vettori testuali. Per vettori della stessa dimensione puoi centrare gli embedding con le medie del fit e stimare una mappa ortogonale con Procrustes. Controlla il rango: poche coppie rispetto alle dimensioni non identificano univocamente la mappa. Con dimensioni diverse o pochi dati, una regressione ridge è un’alternativa pratica. In quel caso stai provando una variante e il coefficiente di regolarizzazione va scelto senza usare il test. Applica la mappa alla foto di test e confronta il vettore ottenuto con gli embedding dei candidati mediante similarità coseno."
+        ],
+        [
+          "Il prompt da incollare in Claude Code",
+          "Apri Claude Code nella cartella che contiene foto/, verbali/ e coppie.csv. Il prompt fa produrre sia la classifica per singola foto sia il confronto aggregato.",
+          {
+            "code": "Crea uno script Python locale valuta.py con due modalità, baseline e mappa.\n\nBaseline: scegli un modello multimodale preaddestrato adatto ai verbali in italiano e motiva la scelta. Mantieni i pesi congelati. Mappa: usa due encoder congelati e stima la trasformazione immagine → testo sulle sole righe fit. Se usi Procrustes verifica dimensioni e rango. Se scegli ridge, motiva la variante e scegli la regolarizzazione solo sul fit.\n\nBlocca righe incomplete, file mancanti e interventi presenti in entrambi gli split. Usa lo stesso insieme di candidati per entrambi i metodi. Passa all’encoder solo i contenuti, senza ID, nomi dei file o risposte attese. Per il test usa verbale_atteso solo dopo aver ordinato i candidati. Crea un report per foto con i primi 5 risultati, i punteggi e la posizione del verbale atteso. Aggiungi la quota di risultati corretti al primo posto e nei primi 5, indicando quanti casi sono stati valutati.\n\nEsegui entrambe le modalità sui file disponibili e mostrami i comandi usati. Se i dati non bastano per stimare o valutare la mappa, spiega il perché senza inventare coppie o risultati."
+          }
+        ],
+        [
+          "4. Leggi il report per guasto, oltre che per media",
+          "Se il verbale della perdita arriva secondo dietro a quello delle vibrazioni, il sistema fallisce al primo posto ma trova la risposta nei primi cinque. Confronta entrambi i metodi sulle stesse foto di test e annota quali casi cambiano di posizione. Guarda separatamente guasti diversi sulla stessa macchina, guasti simili su macchine diverse e foto in cui il guasto non è visibile. Un miglioramento sui soli casi facili dice poco sul valore della mappa. Con pochi interventi, riporta anche il conteggio assoluto e tratta il risultato come preliminare."
+        ],
+        [
+          "Cosa dice davvero il confronto 109 milioni contro 72 miliardi",
+          "Su WIT-1024, a parità di encoder visivo DINOv2 ViT-B, la JEPA testuale da 109 milioni di parametri ottiene 0,184 sulla metrica mutual 10-NN. Qwen2.5-72B ottiene 0,154 e Llama-3-70B 0,151. La metrica misura quanto coincidono i vicini nei due spazi. In un secondo test, dopo allineamento senza coppie immagine–testo per stimare la mappa, la JEPA ottiene il 64,4% top-5 su ImageNet-100, contro il 47,6% di Qwen3-8B rieseguito dagli autori. Sono risultati di allineamento e classificazione in protocolli specifici. Le tabelle 16 e 4 non misurano intelligenza generale, ragionamento o capacità conversazionali.",
+          {
+            "url": "https://arxiv.org/html/2610.39302v1#A3.T16",
+            "label": "Tabella 16 · Allineamento con DINOv2"
+          }
+        ],
+        [
+          "Che cosa stai replicando",
+          "Il paper addestra la propria JEPA testuale scegliendo coppie di viste che descrivono la stessa scena. L’esercizio prende in prestito un passaggio successivo: collegare due spazi già appresi, mantenendo congelati gli encoder. Il suo risultato è la qualità della ricerca nel tuo archivio. I numeri del paper servono a motivare il confronto, mentre il report sui tuoi interventi ti dice se vale la pena usare la mappa.",
+          {
+            "url": "https://arxiv.org/html/2610.39302v1#S5.T4",
+            "label": "Tabella 4 · Classificazione dopo allineamento senza coppie"
+          }
+        ]
+      ],
+      "related": [
+        {
+          "id": "jepa-rappresentazioni-platoniche",
+          "reason": "Riprendi l’allegoria di Platone, il teorema sulle rappresentazioni e la Figura 1 del preprint."
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "date": "2026-12-05",
+      "summary": "Aggiunta una guida a Claude Code per confrontare due metodi di retrieval multimodale con encoder congelati.",
+      "count": 111
+    },
     {
       "date": "2026-12-05",
       "summary": "Aggiunti i due video di Welch Labs e la guida al paper sulle rappresentazioni apprese dalle JEPA.",
