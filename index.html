@@ -1565,28 +1565,51 @@
       "added": "2026-12-05",
       "url": "https://arxiv.org/pdf/2610.39302",
       "description": "Guida al preprint di Randall Balestriero e Yann LeCun sulle JEPA. Il punto di partenza è una scelta concreta per chi prepara un dataset: quali due osservazioni vale la pena trattare come esempi della stessa cosa?",
-      "verification": "Lettura della versione arXiv v1 del 29 ottobre 2026.",
+      "verification": "Lettura del preprint arXiv v1 del 29 ottobre 2026, incluse dimostrazioni, protocollo sperimentale e risultati aggiuntivi nelle appendici.",
       "evidence": "Spiegazione editoriale del preprint «Proving and Improving the Platonic Representation Hypothesis with JEPAs».",
       "sections": [
         [
-          "Due indici costruiti separatamente",
-          "Immagina un archivio di manutenzione con foto e verbali. Un encoder trasforma ogni foto in un vettore, un altro fa lo stesso con ogni verbale. Se cerchi i vicini di una pompa che perde, vorresti trovare altri casi simili in entrambi gli archivi. I due encoder potrebbero organizzare i casi nello stesso modo pur usando coordinate diverse. È questa geometria condivisa che il paper cerca di spiegare."
+          "Cosa c’entra Platone?",
+          "Nel libro VII della Repubblica, i prigionieri della caverna vedono soltanto ombre e finiscono per prenderle per la realtà. Nel 2024 Minyoung Huh e colleghi hanno ripreso l’immagine per chiedersi se modelli addestrati su dati diversi possano ricostruire una struttura statistica comune a partire da osservazioni parziali. Una foto di una pompa e il verbale della sua perdita sono due osservazioni dello stesso evento. Il punto è verificare se i rispettivi encoder raggruppano allo stesso modo gli eventi simili. «Platonica» è il nome dell’ipotesi tecnica: nel teorema il mondo è un insieme di stati e relazioni esplicitamente modellato.",
+          {
+            "url": "https://proceedings.mlr.press/v235/huh24a",
+            "label": "Leggi l’ipotesi originale di Huh e colleghi"
+          }
         ],
         [
-          "Che cosa impara una JEPA",
-          "JEPA significa Joint-Embedding Predictive Architecture. Durante l’addestramento il modello usa una vista per prevedere la rappresentazione di un’altra. Nel nostro esempio, due tecnici descrivono indipendentemente lo stesso guasto. Il numero di matricola compare in un solo verbale, la perdita in entrambi. Prevedere una descrizione a partire dall’altra premia soprattutto l’informazione condivisa. Dividere in due un singolo verbale dà un segnale diverso: per anticiparne la seconda metà può bastare riconoscere una formula ricorrente."
+          "Che cosa predice una JEPA",
+          "Una Joint-Embedding Predictive Architecture lavora su vettori. In questi esperimenti, il predittore è l’identità: l’obiettivo avvicina direttamente gli embedding delle due viste, con un termine che impedisce di assegnare lo stesso vettore a ogni input. Due tecnici che descrivono indipendentemente una perdita condividono informazione sul guasto. Due frammenti dello stesso verbale condividono anche il lessico del tecnico e il formato del modulo. I primi sono un esempio di buone viste, i secondi di viste che possono conservare dettagli specifici dell’osservazione. La distinzione dipende dal compito: il punto di ripresa può essere irrilevante per cercare un guasto e indispensabile per guidare una telecamera."
         ],
         [
-          "Cosa garantisce il teorema",
-          "Nel modello teorico della sezione 2, le coppie positive devono riflettere la stessa relazione tra scene nelle diverse modalità. Gli autori analizzano rappresentazioni normalizzate tramite whitening, che porta la covarianza a identità, e assumono una separazione tra le componenti spettrali selezionate e quelle scartate. In queste condizioni, le soluzioni ottime coincidono a meno di una trasformazione ortogonale. Puoi ruotare o riflettere tutte le coordinate insieme: distanze e vicinanze restano identiche. Per confrontare direttamente un testo con una foto occorre ancora trovare il cambio di coordinate."
+          "Che cosa dimostrano gli autori",
+          "Il teorema 1 riguarda ottimi di popolazione su un mondo finito: ciascuna modalità osserva il mondo tramite una mappa iniettiva, tutte collegano gli stessi stati con la stessa distribuzione delle coppie positive e l’ottimo è unico a meno di una trasformazione ortogonale. Intuitivamente usano lo stesso grafo per costruire la loro mappa. Nel caso spettrale della proposizione 1, con whitening e un divario tra gli autovalori selezionati e i successivi, questa unicità è dimostrabile. Rotazioni e riflessioni preservano le distanze. Se i grafi differiscono, il teorema 2 lega l’errore alla differenza tra i grafi e alla separazione spettrale. I risultati successivi spiegano perché una vista che conserva troppo del dettaglio specifico di una modalità può occupare dimensioni che l’altra modalità non riesce ad allineare."
         ],
         [
-          "Da dove viene il fattore 42",
-          "Nella figura 1 gli autori confrontano due obiettivi sullo stesso corpus. Su WIT-1024 misurano quanto coincidano i dieci vicini di ogni esempio negli spazi testuale e visivo. La JEPA con buone viste raggiunge 0,109 dopo 21,6 milioni di esempi osservati. La predizione del token successivo arriva a 0,111 dopo 900 milioni. Il rapporto 900 ÷ 21,6 dà circa 42: riguarda il numero di esempi per un livello simile di allineamento. Tempi di calcolo, qualità delle risposte e capacità di pianificazione richiedono misure proprie."
+          "Perché entra in gioco il prossimo token",
+          "La proposizione 4 riscrive la loss del prossimo token come un termine che accoppia il vettore del contesto al vettore del token osservato più la normalizzazione softmax. Il segnale positivo viene da una continuazione dello stesso documento. Può premiare aspetti utili a scrivere la frase, ma poco utili per confrontarla con una foto. Questa analogia riguarda l’obiettivo di addestramento. Gli esperimenti con LeJEPA usano SIGReg e non soddisfano esattamente le ipotesi del teorema spettrale. Il paper lascia inoltre aperto il caso di osservazioni che perdono parte dello stato e l’analisi non copre i predittori dei world model condizionati da azioni."
         ],
         [
-          "Come metterlo alla prova nel tuo progetto",
-          "Per un esperimento sul tuo archivio, scegli alcuni incidenti con due resoconti indipendenti. Confronta un modello addestrato su quelle coppie con uno addestrato su due frammenti dello stesso resoconto, mantenendo fissi encoder, budget e dati di valutazione. Tieni interi incidenti fuori dal training. Per ciascuna foto conta quante volte il verbale corretto entra nei primi cinque risultati dopo aver allineato i due spazi sui soli dati di training. È una prova applicativa proposta dall’Atlas: ti dice se la scelta delle coppie migliora la ricerca che interessa ai tecnici."
+          "Come leggere la Figura 1",
+          "A sinistra gli autori distinguono due osservazioni della stessa scena da due trasformazioni della stessa osservazione. A destra l’asse orizzontale è logaritmico e riporta gli esempi visti in training. In verticale c’è l’accordo con DINOv2 su WIT-1024: per ogni coppia immagine–testo si confrontano gli insiemi dei dieci vicini nei due spazi. La JEPA con buone viste arriva a 0,109 dopo 21,6 milioni di esempi. La predizione del prossimo token arriva a 0,111 dopo 900 milioni sullo stesso corpus. Il rapporto è circa 42 per gli esempi e circa 14 per i token testuali. Il confronto riguarda l’allineamento a quel livello, non un’accelerazione misurata in ore o una misura della qualità delle risposte.",
+          {
+            "image": "assets/jepa-figura-1.webp",
+            "alt": "Due osservazioni della stessa scena a sinistra. A destra, il grafico mostra un allineamento simile con 21,6 milioni di esempi per le buone viste e 900 milioni per la predizione del prossimo token.",
+            "caption": "Figura 1 originale, ritagliata dalla pagina 1 del preprint v1. Randall Balestriero e Yann LeCun, CC BY 4.0.",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "label": "Licenza CC BY 4.0"
+          }
+        ],
+        [
+          "Cosa regge oltre il confronto principale",
+          "Su Flickr30k, con un DINOv2 congelato e una mappa stimata su coppie di validazione, la didascalia corretta è al primo posto per il 24,6% delle immagini di test con buone viste, contro il 13,3% con frammenti della stessa didascalia e l’11,8% con predizione del prossimo token. Usare didascalie intere al posto dei ritagli di testo riduce il primo valore al 18,5% nella prova di ablazione. Su MSR-VTT l’accordo è più alto usando sia fotogrammi diversi dello stesso clip sia didascalie diverse. L’appendice mostra due limiti: le riscritture di Recap-DataComp prodotte da un modello visivo portano già informazione multimodale, e la legge empirica che predice l’andamento delle prove brevi sovrastima alcuni run molto lunghi. Gli autori controllano anche la sovrapposizione nota tra training e benchmark e riportano l’effetto dell’esclusione."
+        ],
+        [
+          "A cosa serve allineare gli spazi",
+          "Per generare didascalie, gli autori collegano encoder già addestrati a un decoder allenato su solo testo. Nella variante migliore, una mappa lineare con righe ortonormali è stimata su circa 30.000 coppie immagine–didascalia e il sistema raggiunge 0,838 CIDEr su COCO nella scala adottata dal paper. In un esperimento distinto stimano la mappa a partire da insiemi non appaiati: la JEPA testuale da 109 milioni di parametri ottiene il 64,4% top-5 su ImageNet-100, contro il 47,6% di Qwen3-8B rieseguito nello stesso protocollo. Le coppie interne a ciascuna modalità restano importanti per l’addestramento degli encoder."
+        ],
+        [
+          "Una prova per chi costruisce sistemi",
+          "Su un archivio di manutenzione, conserva due verbali scritti indipendentemente per ciascun incidente. Confronta coppie tra verbali distinti e coppie tra ritagli dello stesso verbale, fissando encoder, budget e protocollo. Separa addestramento, stima della mappa e test per incidente. Misura sia l’accordo dei vicini prima della mappa sia il recall@5 foto→verbale dopo averla stimata. Inserisci tra i casi difficili guasti diversi sullo stesso tipo di macchina e lo stesso guasto descritto con termini diversi. Così puoi scoprire se stai imparando a riconoscere il guasto o soltanto il vocabolario di chi compila il verbale."
         ]
       ],
       "related": [

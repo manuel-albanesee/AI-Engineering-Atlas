@@ -252,8 +252,26 @@ function resourceDetail(resource, resourcesById) {
   content.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
   if (resource.author) content.append(element("p", resource.author, "resource-byline"));
   content.append(element("p", resource.description));
-  for (const [heading, paragraph] of resource.sections ?? []) {
+  for (const [heading, paragraph, reference] of resource.sections ?? []) {
     content.append(element("h2", heading), element("p", paragraph));
+    if (reference?.image) {
+      const figure = element("figure");
+      figure.style.marginInline = "0";
+      const image = element("img");
+      image.src = reference.image;
+      image.alt = reference.alt;
+      image.loading = "lazy";
+      image.style.maxWidth = "100%";
+      image.style.height = "auto";
+      const caption = element("figcaption", reference.caption + " ");
+      caption.append(externalLink(reference.url, reference.label));
+      const zoom = internalLink(reference.image, undefined);
+      zoom.append(image);
+      figure.append(zoom, caption);
+      content.append(figure);
+    } else if (reference) {
+      content.append(externalLink(reference.url, reference.label));
+    }
   }
   const video = videoSection(resource);
   if (video) content.append(video);
@@ -448,7 +466,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=corsi-anteprime-1");
+  const response = await fetch("index.html?v=jepa-full-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
