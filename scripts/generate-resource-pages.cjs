@@ -1,0 +1,26 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const home = read("index.html");
+const template = read("risorsa.html");
+const {resources} = JSON.parse(home.match(/<script id="atlas-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const context = vm.createContext({document: {getElementById: () => null}, resources});
+vm.runInContext(read("assets/atlas.js"), context);
+const ids = vm.runInContext("resources.map(resourceId)", context);
+if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id))) {
+  throw new Error("Invalid or duplicate resource identifiers");
+}
+
+for (const id of ids) {
+  const page = template
+    .replace("<head>", '<head>\n  <base href="../../">')
+    .replace("<body>", '<body data-resource-id="' + id + '">')
+    .replace('href="#main"', 'href="risorse/' + id + '/#main"');
+  const directory = path.join(root, "risorse", id);
+  fs.mkdirSync(directory, {recursive: true});
+  fs.writeFileSync(path.join(directory, "index.html"), page);
+}
+console.log("Generated " + ids.length + " resource pages");

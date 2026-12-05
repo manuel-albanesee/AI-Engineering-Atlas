@@ -54,9 +54,9 @@ const listAnchor = resource => "scheda-" + resourceId(resource);
 const indexResources = resources => new Map(resources.map(resource => [resourceId(resource), resource]));
 
 function resourceHref(resource, fromCatalog = false, video = false) {
-  const params = new URLSearchParams({ risorsa: resourceId(resource) });
+  const params = new URLSearchParams();
   if (fromCatalog) params.set("da", location.search.slice(1) + "#" + listAnchor(resource));
-  return "risorsa.html?" + params + (video ? "#video" : "");
+  return "risorse/" + resourceId(resource) + "/" + (params.size ? "?" + params : "") + (video ? "#video" : "");
 }
 
 function youtubeId(value) {
@@ -385,7 +385,7 @@ function setupCatalog(resources, {fullCatalog = false, resourcesById} = {}) {
       event.currentTarget.setAttribute("aria-expanded", String(open));
     });
     get("cards").addEventListener("click", event => {
-      const link = event.target.closest("a[href^='risorsa.html']");
+      const link = event.target.closest("a[href^='risorse/']");
       if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       history.replaceState({atlasScroll: window.scrollY, atlasFocus: link.getAttribute("href")}, "", location.href);
     });
@@ -499,7 +499,7 @@ function setupReturn(params) {
   const filters = new URLSearchParams(query);
   const search = filters.toString();
   const link = get("resource-return");
-  const catalogUrl = new URL("catalogo.html", location.href);
+  const catalogUrl = new URL("catalogo.html", document.baseURI);
   catalogUrl.search = search;
   catalogUrl.hash = anchor;
   link.href = catalogUrl.href;
@@ -517,7 +517,8 @@ function setupReturn(params) {
 
 async function setupResourcePage() {
   const params = new URLSearchParams(location.search);
-  const id = params.get("risorsa");
+  const canonicalId = document.body.dataset.resourceId;
+  const id = canonicalId || params.get("risorsa");
   const heading = get("resource-heading");
   const status = get("resource-status");
   setupReturn(params);
@@ -533,6 +534,14 @@ async function setupResourcePage() {
     if (!resource) {
       heading.textContent = "Scheda non trovata";
       status.textContent = "Torna al catalogo per scegliere una risorsa.";
+      return;
+    }
+    if (!canonicalId) {
+      params.delete("risorsa");
+      const target = new URL(resourceHref(resource), document.baseURI);
+      target.search = params.toString();
+      target.hash = location.hash;
+      location.replace(target);
       return;
     }
     heading.textContent = resource.title;

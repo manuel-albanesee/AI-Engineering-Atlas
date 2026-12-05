@@ -34,3 +34,10 @@ Il catalogo JSON è incorporato nel blocco `script#atlas-data` di `index.html`. 
 Conservare gli `id` pubblicati perché servono agli URL delle schede e ai link dei percorsi pratici. Ogni voce di `related` rimanda all’`id` di una scheda e contiene il motivo del collegamento in `reason`.
 
 `videoEmbed` accetta un URL YouTube verificato per i talk con pagina testuale separata, oppure `false` per un video con incorporamento disabilitato. Conservare `videoUrl` per il materiale video collegato alla fonte.
+
+## Indirizzi delle risorse
+
+Dopo aver aggiornato il catalogo in `index.html` o il modello `risorsa.html`, esegui
+`node scripts/generate-resource-pages.cjs` e includi le pagine generate sotto
+`risorse/` nel commit. Gli indirizzi precedenti con `?risorsa=` reindirizzano
+alla scheda corrispondente. Se rimuovi una risorsa, rimuovi anche la sua cartella.
