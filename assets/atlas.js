@@ -14,7 +14,7 @@ const paths = [
   { title: "Harness engineering", href: "percorso-harness.html", ids: ["url-t673vl","url-1nzzswl","url-1smtdwu"] },
   { title: "Evals delle skill", href: "percorso-evals-skill.html", ids: ["skill-evals", "skill-centric-harness", "dia-evals"] },
 ];
-const previews = ["bm25-agentic-search", "mastering-ontology-development", "skill-evals", "graph-memory-starter", "pstack", "dia-evals"];
+const previews = ["bm25-agentic-search", "mastering-ontology-development", "skill-evals", "graph-memory-starter", "jepa-rappresentazioni-platoniche", "dia-evals"];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -252,6 +252,9 @@ function resourceDetail(resource, resourcesById) {
   content.append(element("div", resource.source + " · " + resource.type + " · " + resource.topic, "eyebrow"));
   if (resource.author) content.append(element("p", resource.author, "resource-byline"));
   content.append(element("p", resource.description));
+  for (const [heading, paragraph] of resource.sections ?? []) {
+    content.append(element("h2", heading), element("p", paragraph));
+  }
   const video = videoSection(resource);
   if (video) content.append(video);
   const notice = accessNotice(resource);

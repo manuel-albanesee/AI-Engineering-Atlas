@@ -1506,9 +1506,107 @@
       "added": "2026-12-04",
       "verification": "Pagina ufficiale e programma verificati · 2026-12-04",
       "evidence": "Corso online di Anthropic"
+    },
+    {
+      "id": "welch-labs-jepa-1",
+      "title": "Yann LeCun's $1B Bet Against LLMs [Part 1]",
+      "source": "Welch Labs",
+      "author": "Welch Labs",
+      "curated": true,
+      "type": "Video",
+      "topic": "Rappresentazioni",
+      "added": "2026-12-05",
+      "url": "https://www.youtube.com/watch?v=kYkIdXwW2AE",
+      "description": "Prima parte della serie sulla proposta di Yann LeCun. Introduce il problema di prevedere ciò che conta quando molti dettagli di una scena sono imprevedibili.",
+      "verification": "Titolo, canale e iframe verificati tramite YouTube oEmbed.",
+      "evidence": "Video divulgativo",
+      "related": [
+        {
+          "id": "welch-labs-jepa-2",
+          "reason": "Prosegui con la seconda parte."
+        },
+        {
+          "id": "jepa-rappresentazioni-platoniche",
+          "reason": "Passa dalla spiegazione delle JEPA a un esperimento che misura l’allineamento tra testo e immagini."
+        }
+      ]
+    },
+    {
+      "id": "welch-labs-jepa-2",
+      "title": "Yann LeCun's $1B Bet Against LLMs [Part 2]",
+      "source": "Welch Labs",
+      "author": "Welch Labs",
+      "curated": true,
+      "type": "Video",
+      "topic": "Rappresentazioni",
+      "added": "2026-12-05",
+      "url": "https://www.youtube.com/watch?v=v_jDvpEGTIg",
+      "description": "Seconda parte della serie di Welch Labs sulle architetture predittive e sui modelli del mondo proposti da Yann LeCun.",
+      "verification": "Titolo, canale e iframe verificati tramite YouTube oEmbed.",
+      "evidence": "Video divulgativo",
+      "related": [
+        {
+          "id": "welch-labs-jepa-1",
+          "reason": "Riprendi le premesse nella prima parte."
+        },
+        {
+          "id": "jepa-rappresentazioni-platoniche",
+          "reason": "Passa dalla spiegazione delle JEPA a un esperimento che misura l’allineamento tra testo e immagini."
+        }
+      ]
+    },
+    {
+      "id": "jepa-rappresentazioni-platoniche",
+      "title": "Come fanno immagini e parole a imparare la stessa geometria?",
+      "author": "AI Engineering Atlas",
+      "source": "Selezione personale",
+      "type": "Articolo",
+      "topic": "Rappresentazioni",
+      "added": "2026-12-05",
+      "url": "https://arxiv.org/pdf/2610.39302",
+      "description": "Guida al preprint di Randall Balestriero e Yann LeCun sulle JEPA. Il punto di partenza è una scelta concreta per chi prepara un dataset: quali due osservazioni vale la pena trattare come esempi della stessa cosa?",
+      "verification": "Lettura della versione arXiv v1 del 29 ottobre 2026.",
+      "evidence": "Spiegazione editoriale del preprint «Proving and Improving the Platonic Representation Hypothesis with JEPAs».",
+      "sections": [
+        [
+          "Due indici costruiti separatamente",
+          "Immagina un archivio di manutenzione con foto e verbali. Un encoder trasforma ogni foto in un vettore, un altro fa lo stesso con ogni verbale. Se cerchi i vicini di una pompa che perde, vorresti trovare altri casi simili in entrambi gli archivi. I due encoder potrebbero organizzare i casi nello stesso modo pur usando coordinate diverse. È questa geometria condivisa che il paper cerca di spiegare."
+        ],
+        [
+          "Che cosa impara una JEPA",
+          "JEPA significa Joint-Embedding Predictive Architecture. Durante l’addestramento il modello usa una vista per prevedere la rappresentazione di un’altra. Nel nostro esempio, due tecnici descrivono indipendentemente lo stesso guasto. Il numero di matricola compare in un solo verbale, la perdita in entrambi. Prevedere una descrizione a partire dall’altra premia soprattutto l’informazione condivisa. Dividere in due un singolo verbale dà un segnale diverso: per anticiparne la seconda metà può bastare riconoscere una formula ricorrente."
+        ],
+        [
+          "Cosa garantisce il teorema",
+          "Nel modello teorico della sezione 2, le coppie positive devono riflettere la stessa relazione tra scene nelle diverse modalità. Gli autori analizzano rappresentazioni normalizzate tramite whitening, che porta la covarianza a identità, e assumono una separazione tra le componenti spettrali selezionate e quelle scartate. In queste condizioni, le soluzioni ottime coincidono a meno di una trasformazione ortogonale. Puoi ruotare o riflettere tutte le coordinate insieme: distanze e vicinanze restano identiche. Per confrontare direttamente un testo con una foto occorre ancora trovare il cambio di coordinate."
+        ],
+        [
+          "Da dove viene il fattore 42",
+          "Nella figura 1 gli autori confrontano due obiettivi sullo stesso corpus. Su WIT-1024 misurano quanto coincidano i dieci vicini di ogni esempio negli spazi testuale e visivo. La JEPA con buone viste raggiunge 0,109 dopo 21,6 milioni di esempi osservati. La predizione del token successivo arriva a 0,111 dopo 900 milioni. Il rapporto 900 ÷ 21,6 dà circa 42: riguarda il numero di esempi per un livello simile di allineamento. Tempi di calcolo, qualità delle risposte e capacità di pianificazione richiedono misure proprie."
+        ],
+        [
+          "Come metterlo alla prova nel tuo progetto",
+          "Per un esperimento sul tuo archivio, scegli alcuni incidenti con due resoconti indipendenti. Confronta un modello addestrato su quelle coppie con uno addestrato su due frammenti dello stesso resoconto, mantenendo fissi encoder, budget e dati di valutazione. Tieni interi incidenti fuori dal training. Per ciascuna foto conta quante volte il verbale corretto entra nei primi cinque risultati dopo aver allineato i due spazi sui soli dati di training. È una prova applicativa proposta dall’Atlas: ti dice se la scelta delle coppie migliora la ricerca che interessa ai tecnici."
+        ]
+      ],
+      "related": [
+        {
+          "id": "welch-labs-jepa-1",
+          "reason": "Introduzione visiva alle motivazioni delle JEPA."
+        },
+        {
+          "id": "welch-labs-jepa-2",
+          "reason": "Completa il contesto della serie di Welch Labs."
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "date": "2026-12-05",
+      "summary": "Aggiunti i due video di Welch Labs e la guida al paper sulle rappresentazioni apprese dalle JEPA.",
+      "count": 110
+    },
     {
       "date": "2026-12-04",
       "summary": "Aggiunta la sezione Corsi con Stanford e tre corsi Claude Academy. Introdotte le anteprime cliccabili nelle schede delle fonti.",
