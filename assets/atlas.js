@@ -9,12 +9,12 @@ const matchesSource = (resource, source) =>
 const filterKeys = { topic: "argomento", type: "formato", source: "fonte" };
 const filterLabels = { topic: "Argomento", type: "Formato", source: "Fonte" };
 const paths = [
-  { title: "Ontologie", href: "percorso-ontologie.html", ids: ["frank-coyle-ontologies", "taxonomy-ontology-knowledge-graphs", "mastering-ontology-development"] },
+  { title: "Ontologie", href: "percorso-ontologie.html", ids: ["frank-coyle-ontologies", "taxonomy-ontology-knowledge-graphs"] },
   { title: "Retrieval", href: "percorso-retrieval.html", ids: ["bm25-agentic-search", "agentic-search", "memory-harnesses"] },
   { title: "Harness engineering", href: "percorso-harness.html", ids: ["url-t673vl","url-1nzzswl","url-1smtdwu"] },
   { title: "Evals delle skill", href: "percorso-evals-skill.html", ids: ["skill-evals", "skill-centric-harness", "dia-evals"] },
 ];
-const previews = ["bm25-agentic-search", "mastering-ontology-development", "skill-evals", "graph-memory-starter", "jepa-rappresentazioni-platoniche", "dia-evals"];
+const previews = ["bm25-agentic-search", "skill-evals", "graph-memory-starter", "jepa-rappresentazioni-platoniche", "dia-evals"];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -473,7 +473,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=jepa-practice-1");
+  const response = await fetch("index.html?v=catalog-20261205-1");
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
