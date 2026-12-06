@@ -246,6 +246,127 @@ function sourcePreview(resource) {
   return link;
 }
 
+function githubReadmeTarget(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || !["github.com", "www.github.com"].includes(url.hostname)) return null;
+    const [owner, repo, view, ref, ...path] = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (!/^[\w.-]+$/.test(owner ?? "") || !/^[\w.-]+$/.test(repo ?? "")) return null;
+    const repository = [owner, repo.replace(/\.git$/, "")].map(encodeURIComponent).join("/");
+    const atRef = Boolean(ref && ["tree", "blob"].includes(view));
+    const tree = view === "tree";
+    const file = view === "blob" ? path.at(-1) : undefined;
+    const directory = atRef ? (tree ? path : path.slice(0, -1)) : [];
+    const readme = "/readme";
+    const nested = (file && /^readme(?:\.|$)/i.test(file))
+      ? "/contents/" + path.map(encodeURIComponent).join("/")
+      : directory.length ? readme + "/" + directory.map(encodeURIComponent).join("/") : readme;
+    return {
+      repository,
+      ref: atRef ? encodeURIComponent(ref) : "HEAD",
+      query: atRef ? "?ref=" + encodeURIComponent(ref) : "",
+      candidates: [...new Set([nested, readme])],
+      directory: directory.map(encodeURIComponent).join("/"),
+    };
+  } catch {
+    return null;
+  }
+}
+
+const readmeTags = new Set("ARTICLE DIV SPAN P H1 H2 H3 H4 H5 H6 UL OL LI DL DT DD STRONG EM B I S DEL SUB SUP BLOCKQUOTE PRE CODE KBD SAMP BR HR A IMG TABLE THEAD TBODY TFOOT TR TH TD DETAILS SUMMARY".split(" "));
+
+function cleanReadmeNode(source, urls) {
+  if (source.nodeType === Node.TEXT_NODE) return document.createTextNode(source.textContent);
+  const tag = source.tagName;
+  if (!readmeTags.has(tag)) return null;
+  if (tag === "IMG") {
+    const image = new URL(source.getAttribute("src") || "", urls.image);
+    if (!source.hasAttribute("src") || image.protocol !== "https:"
+      || (image.hostname !== "github.com" && !image.hostname.endsWith(".githubusercontent.com"))) {
+      return document.createTextNode(source.alt || "");
+    }
+    const node = element("img");
+    node.src = image.href;
+    node.alt = source.alt || "";
+    node.loading = "lazy";
+    node.referrerPolicy = "no-referrer";
+    return node;
+  }
+  if (tag === "A" && !source.textContent.trim() && !source.querySelector("img")) return null;
+
+  const name = /^H[1-6]$/.test(tag) ? "h" + Math.min(Number(tag[1]) + 2, 6) : tag.toLowerCase();
+  let node = element(name);
+  if (tag === "A") {
+    const href = source.getAttribute("href");
+    if (href) {
+      const link = new URL(href, href.startsWith("#") ? urls.readme : urls.content);
+      node = externalLink(link.href);
+    } else {
+      node = element("span");
+    }
+  }
+  if (tag === "OL" && source.hasAttribute("start")) node.start = source.start;
+  for (const child of source.childNodes) {
+    try {
+      const clean = cleanReadmeNode(child, urls);
+      if (clean) node.append(clean);
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+    }
+  }
+  return node;
+}
+
+async function loadGithubReadme(target, status, content) {
+  try {
+    for (const candidate of target.candidates) {
+      const endpoint = "https://api.github.com/repos/" + target.repository + candidate + target.query;
+      const response = await fetch(endpoint, {
+        headers: {Accept: "application/vnd.github.html+json"},
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (response.status === 404) continue;
+      if (!response.ok) break;
+
+      const parsed = element("template");
+      parsed.innerHTML = await response.text();
+      const article = parsed.content.querySelector(".markdown-body");
+      if (!article) break;
+      const path = parsed.content.querySelector("[data-path]")?.dataset.path
+        ?.split("/").map(encodeURIComponent).join("/");
+      const directory = path?.includes("/") ? path.slice(0, path.lastIndexOf("/") + 1)
+        : !path && candidate !== "/readme" && target.directory ? target.directory + "/" : "";
+      const github = "https://github.com/" + target.repository;
+      const base = github + "/blob/" + target.ref + "/";
+      const urls = {
+        readme: path ? base + path : github,
+        content: base + directory,
+        image: "https://raw.githubusercontent.com/" + target.repository + "/" + target.ref + "/" + directory,
+      };
+      content.append(cleanReadmeNode(article, urls));
+      status.hidden = true;
+      return;
+    }
+  } catch {
+    // The original project link stays usable when GitHub is unavailable.
+  }
+  status.textContent = "README non disponibile. Puoi consultare il progetto su GitHub.";
+}
+
+function githubReadme(target) {
+  const panel = element("details", undefined, "github-readme");
+  panel.open = true;
+  const summary = element("summary", "README del progetto");
+  const status = element("p", "Caricamento del README da GitHub…", "github-readme-status");
+  status.setAttribute("role", "status");
+  const content = element("div", undefined, "github-readme-content");
+  panel.append(summary, status, content);
+  void loadGithubReadme(target, status, content);
+  return panel;
+}
+
 function resourceDetail(resource, resourcesById) {
   const article = element("article", undefined, "card resource-detail");
   const content = element("div", undefined, "resource-primary");
@@ -285,6 +406,8 @@ function resourceDetail(resource, resourcesById) {
   const notice = accessNotice(resource);
   if (notice) content.append(element("p", notice, "note"));
   const embedded = canEmbed(resource);
+  const readme = githubReadmeTarget(resource.url);
+  if (readme && !embedded) content.append(githubReadme(readme));
   if (!embedded && !youtubeId(resource.url)) {
     const preview = sourcePreview(resource);
     if (preview) content.append(preview);
@@ -295,7 +418,10 @@ function resourceDetail(resource, resourcesById) {
   evidence.append(element("dt", "Tipo di evidenza"), element("dd", resource.evidence),
     element("dt", "Verifica"), element("dd", resource.verification));
   content.append(evidence);
-  if (embedded) content.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
+  if (embedded) {
+    if (readme) content.append(githubReadme(readme));
+    content.append(externalLink(resource.url, "Apri la fonte originale ↗", "source-link"));
+  }
   article.append(content);
   const related = readingLinks(resource, resourcesById, true);
   if (related) article.append(related);
