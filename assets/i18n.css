@@ -1,0 +1,24 @@
+.atlas-language { position: relative; font-size: .88rem; }
+.atlas-language > summary {
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.atlas-language-panel {
+  position: absolute;
+  z-index: 20;
+  inset-inline-end: 0;
+  width: min(18rem, 90vw);
+  margin-block-start: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.atlas-language-panel p { margin: 0; }
+.atlas-language-panel p:empty { display: none; }
+.atlas-language-panel select { width: 100%; }
+@media (max-width: 720px) {
+  .atlas-language[open] { flex: 1 1 100%; }
+  .atlas-language-panel { position: static; width: 100%; }
+}
