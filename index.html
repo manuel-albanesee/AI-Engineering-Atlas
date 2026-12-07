@@ -119,7 +119,7 @@
 </main><footer><div class="wrap">AI Engineering Atlas · Curated by <a href="https://github.com/manuel-albanesee">Manuel Albanese</a> · Selezione personale indipendente. I diritti dei materiali appartengono ai rispettivi autori.</div></footer>
 <script id="atlas-data" type="application/json">
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "resources": [
     {
       "source": "Jake Van Clief",
@@ -1681,9 +1681,50 @@
           "reason": "Riprendi l’allegoria di Platone, il teorema sulle rappresentazioni e la Figura 1 del preprint."
         }
       ]
+    },
+    {
+      "id": "sandlock",
+      "title": "Sandlock: Confining AI Agent Code with Unprivileged Linux Primitives",
+      "source": "Cong Wang e Yusheng Zheng",
+      "type": "Paper",
+      "topic": "Sicurezza",
+      "url": "https://arxiv.org/abs/2605.26298",
+      "evidence": "Preprint arXiv",
+      "description": "Come assegnare a un processo Linux le sole directory necessarie al suo compito. Sandlock usa Landlock per far rispettare i permessi dal kernel. Un orchestratore può così concedere al revisore la lettura del progetto e al processo che implementa una modifica la scrittura nella sola copia di lavoro.",
+      "verification": "Scheda della pubblicazione verificata il 2026-12-07",
+      "added": "2026-12-07",
+      "related": [
+        {
+          "id": "yolofs",
+          "reason": "YoloFS affronta il rischio che rimane anche dentro una directory autorizzata: una modifica può essere consentita e comunque sbagliata."
+        }
+      ]
+    },
+    {
+      "id": "yolofs",
+      "title": "Don’t Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems",
+      "source": "Shawn Zhong e coautori · SOSP",
+      "type": "Paper",
+      "topic": "Sicurezza",
+      "url": "https://doi.org/10.1145/3830418.3843858",
+      "evidence": "Paper peer-reviewed · SOSP 2026",
+      "description": "Gli autori analizzano 290 segnalazioni pubbliche e realizzano un filesystem Linux che conserva le modifiche in attesa di revisione. Gli snapshot permettono agli agenti di annullare operazioni intermedie. Nei test gli agenti hanno corretto gli effetti indesiderati in 8 degli 11 compiti costruiti per provocarli.",
+      "verification": "Scheda della pubblicazione verificata il 2026-12-07",
+      "added": "2026-12-07",
+      "related": [
+        {
+          "id": "sandlock",
+          "reason": "Sandlock spiega come restringere in anticipo i file che ciascun processo può leggere o modificare."
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "date": "2026-12-07",
+      "summary": "Aggiunti Sandlock e YoloFS sui permessi dei subagenti e sulla revisione delle modifiche ai file.",
+      "count": 112
+    },
     {
       "date": "2026-12-05",
       "summary": "Rimossa una risorsa dalla selezione personale e aggiornato il percorso sulle ontologie.",
