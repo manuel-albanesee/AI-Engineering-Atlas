@@ -14,7 +14,6 @@ const paths = [
   { title: "Harness engineering", href: "percorso-harness.html", ids: ["url-t673vl","url-1nzzswl","url-1smtdwu"] },
   { title: "Evals delle skill", href: "percorso-evals-skill.html", ids: ["skill-evals", "skill-centric-harness", "dia-evals"] },
 ];
-const previews = ["bm25-agentic-search", "skill-evals", "graph-memory-starter", "jepa-rappresentazioni-platoniche", "dia-evals"];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -582,9 +581,14 @@ function setupHome(atlas) {
       courses.append(card);
     }
   }
-  for (const id of previews) {
-    const resource = resourcesById.get(id);
-    if (resource) get("previews").append(resourceCard(resource, {preview: true}));
+  const latest = atlas.resources.map((resource, index) => ({resource, index}))
+    .filter(({resource}) => /^\d{4}-\d{2}-\d{2}$/.test(resource.added ?? ""))
+    .sort((a, b) => b.resource.added.localeCompare(a.resource.added) || b.index - a.index)
+    .slice(0, 5);
+  for (const {resource} of latest) {
+    const card = resourceCard(resource, {preview: true});
+    card.prepend(element("div", "Aggiunta il " + resource.added.split("-").reverse().join("/"), "eyebrow"));
+    get("previews").append(card);
   }
   for (const link of get("sources-list").querySelectorAll("[data-source]")) {
     const source = atlas.resources.find(resource => slug(resource.source) === link.dataset.source)?.source;
@@ -599,7 +603,7 @@ function setupHome(atlas) {
 }
 
 async function loadAtlas() {
-  const response = await fetch("index.html?v=catalog-20261205-1");
+  const response = await fetch("index.html", {cache: "no-store"});
   if (!response.ok) throw new Error("Catalogo non disponibile");
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   return JSON.parse(page.getElementById("atlas-data").textContent);
